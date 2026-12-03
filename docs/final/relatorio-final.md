@@ -281,8 +281,9 @@ e a montagem da matriz de atributos interrompe a execução se uma delas aparece
 
 **1) Análise exploratória.** O público tem cauda muito longa: mediana de 2.806 espectadores
 e média de 148.399, assimetria 10,0 e curtose 135,2. O 1% de maior público concentra 36% do
-total e a metade de menor público fica com 0,28%. A cauda não é valor extremo a remover: ela
-é o fenômeno que queremos prever. No logaritmo do público, uma mistura de duas gaussianas
+total e a metade de menor público fica com 0,28%. A cauda não é outlier a remover: os valores
+extremos de público são o fenômeno que queremos prever, e nenhum filme saiu da base por
+isso. No logaritmo do público, uma mistura de duas gaussianas
 separa os filmes de circuito limitado dos lançamentos comerciais na altura do percentil
 68,7. O número de lançamentos cresceu catorze vezes entre 1995 e 2024 e o público mediano
 por filme caiu quinze vezes, boa parte por documentários de circuito limitado.
