@@ -147,33 +147,37 @@ code, pre { font-family: "Courier New", monospace; }
 <ul><li>Título: <code>Os dois caem dentro do empate</code></li><li><code>MLP: AUC 0,8760, 5ª posição</code></li><li><code>kNN: AUC 0,8714, 6ª posição</code></li><li><code>Floresta, 1ª colocada: AUC 0,8833</code></li><li><code>Os seis primeiros não se separam pelo teste de Nemenyi</code></li></ul>
 <p><strong>Figura:</strong> <code>reports/figuras/final/fig-al-modelos.png</code>, já colocada. Falta ainda a figura do Nemenyi, para a qual há um retângulo vazio reservado na metade inferior direita.</p>
 <h2>Parte 2. A fala</h2>
-<p>Cerca de 480 palavras: 3 minutos e 20 no ritmo normal de apresentação, 3 e 26 se ela falar devagar. As marcações de tempo são para ensaiar, não para ler. A fala tem um fio: dois personagens opostos, uma armadilha que aparece no primeiro, a mesma armadilha que não aparece no segundo, e a explicação de por que não apareceu.</p>
-<h3>Slide 1, até 0:30</h3>
+<p>Medido: 679 palavras com tudo, 4 minutos e 40 no ritmo normal de apresentação. Os quatro parágrafos marcados com <strong>[corte se apertar]</strong> somam 118 palavras e saem sem quebrar o fio; sem eles são 561 palavras, 3 minutos e 50. A sua fatia de dez minutos divididos por três é 3 e 20, então, se a professora for rígida com o relógio, corte também o parágrafo das 16 unidades no slide 4 e fale só a frase do freio. As marcações de tempo são para ensaiar, não para ler.</p>
+<p>O fio é este: dois personagens opostos, uma armadilha que aparece no primeiro, a mesma armadilha que não aparece no segundo, e a explicação de por que não apareceu.</p>
+<h3>Slide 1, até 0:35</h3>
 <p>"Os meus dois modelos resolvem o mesmo problema de maneiras opostas, e por isso eu apresento os dois juntos.</p>
 <p>O kNN não aprende nada. Ele guarda a base inteira e, diante de um filme novo, procura os mais parecidos e olha quantos deram certo. É perguntar aos vizinhos.</p>
 <p>A MLP faz o contrário. Não guarda filme nenhum: ajusta pesos até achar uma regra e joga os dados fora. É a única dos oito que pode inventar uma combinação que ninguém programou.</p>
 <p>Um lembra e não aprende. O outro aprende e não lembra."</p>
-<h3>Slide 2, até 1:05</h3>
+<h3>Slide 2, até 1:10</h3>
 <p>"Começo pelo kNN, o mais simples dos oito e o que mais me ensinou.</p>
-<p>Ele pergunta a 41 vizinhos. Esse 41 não foi chute: a busca testou 208 combinações dentro do pacote de treino, nunca olhando o teste.</p>
+<p>Ele pergunta a 41 vizinhos. Mede a distância até cada filme do treino, pega os 41 mais próximos e devolve a proporção de sucessos entre eles. É literalmente isso.</p>
+<p><strong>[corte se apertar]</strong> O 41 não foi chute: a busca testou 208 combinações dentro do pacote de treino, nunca olhando o teste.</p>
 <p>E ele é o modelo que mais ganha com uma decisão de preparo: padronizar as colunas vale cinquenta e três milésimos de AUC para o kNN, mais do que para qualquer outro dos oito."</p>
-<h3>Slide 3, até 1:40</h3>
+<h3>Slide 3, até 1:50</h3>
 <p>"E por que justo ele.</p>
-<p>Para o kNN, parecido quer dizer perto. E perto depende da régua. Se uma coluna é o ano, de 1995 a 2024, e a outra é um indicador de zero ou um, a distância entre dois filmes é decidida quase só pelo ano. As outras dezessete informações somem.</p>
-<p>Ele só sabe medir distância. Então quem escolhe a régua está escolhendo o resultado."</p>
-<h3>Slide 4, até 2:15</h3>
+<p>Para o kNN, parecido quer dizer perto, e perto depende da régua. Se uma coluna é o ano, a diferença entre dois filmes chega a 29; se a coluna ao lado é zero ou um, ela chega a 1. A distância eleva as duas ao quadrado: 841 contra 1. O ano decide quase sozinho quem é vizinho de quem, e as outras dezessete informações somem.</p>
+<p>Padronizar é pôr todas as colunas na mesma escala. Ele só sabe medir distância, então quem escolhe a régua está escolhendo o resultado."</p>
+<h3>Slide 4, até 2:35</h3>
 <p>"Da MLP eu esperava o mesmo, e não foi o que aconteceu.</p>
-<p>A configuração que venceu é pequena: uma camada de 16 unidades, regularização 10. Com dois mil trezentos e trinta e um filmes de treino em cada pacote, rede grande só decora.</p>
-<p>A teoria diz que rede neural sofre com escala, igual ao kNN. A nossa medição diz dois milésimos. Cinquenta e três de um lado, dois do outro, com o mesmo pré-processamento."</p>
-<h3>Slide 5, até 2:50</h3>
-<p>"A resposta não é que a teoria está errada. É que a MLP foi socorrida.</p>
-<p>A regularização dela era reajustada dentro de cada combinação testada. Em escala ruim, a busca interna escolhia outra regularização e devolvia o resultado ao lugar.</p>
-<p>Dá para confiar nessa leitura: os quatro modelos de árvore dão exatamente zero, que é o que a teoria manda. A conta acerta onde dá para conferir.</p>
-<p>Então a rede não é imune à escala. Foi protegida pelo protocolo, e isso está no relatório como limitação."</p>
-<h3>Slide 6, até 3:20</h3>
+<p>A configuração que venceu é a mais contida que testamos: 16 unidades na camada escondida, e regularização 10. As 16 unidades são dezesseis continhas, cada uma pesando os dezoito atributos de um jeito diferente, e a resposta é a combinação delas. A regularização 10 é alta e pune peso grande: é o freio.</p>
+<p><strong>[corte se apertar]</strong> Pequena e freada ganhou porque, com dois mil e trezentos filmes de treino, rede grande e solta tem mais liberdade do que evidência: acerta os filmes que viu, inclusive o que neles é acaso, e erra nos que não viu.</p>
+<p>A teoria diz que rede neural sofre com escala, igual ao kNN. A nossa medição diz dois milésimos. Cinquenta e três de um lado, dois do outro."</p>
+<h3>Slide 5, até 3:25</h3>
+<p>"A resposta não é que a teoria está errada. É que a MLP pôde se defender e o kNN não.</p>
+<p>Quando a gente desliga a padronização, a MLP não continua a mesma rede num mundo ruim: a busca interna roda de novo e escolhe outra regularização, que serve para colunas de tamanhos diferentes. O que eu medi não foi o estrago, foi o estrago já remendado.</p>
+<p>O kNN não tem esse remendo. Os botões dele são o k, o peso e a métrica, e nenhum reequilibra coluna. Ele fica com a régua torta, e o dano aparece inteiro.</p>
+<p><strong>[corte se apertar]</strong> E dá para confiar na medição: os quatro modelos de árvore dão exatamente zero, que é o número que a teoria manda sair."</p>
+<h3>Slide 6, até 3:55</h3>
 <p>"E onde os dois terminaram.</p>
 <p>A MLP ficou em quinto, com 0,8760 de AUC, e o kNN em sexto, com 0,8714. A floresta, primeira colocada, tem 0,8833.</p>
-<p>Só que o pós-teste de Nemenyi não separa os seis primeiros, e os meus dois estão lá. A distância deles para o topo é menor que a variação do próprio resultado ao trocar a partição.</p>
+<p>Oito modelos dão 28 pares possíveis. O pós-teste de Nemenyi só consegue afirmar diferença em 7 desses 28, e todos os sete envolvem a árvore ou o Naive Bayes. Entre os seis primeiros ele não afirma nada, e os meus dois estão nesse grupo.</p>
+<p><strong>[corte se apertar]</strong> O tamanho da coisa é esse: do primeiro ao oitavo vão 0,0299 de AUC, e o oitavo varia 0,0306 só de trocar a partição.</p>
 <p>Então a conclusão não é que os meus modelos perderam. É que, nesta base, a escolha entre eles e as árvores não é decidida pelos dados. Quem decide é o pré-processamento, e é isso que vem a seguir."</p>
 <h2>Parte 3. Por que a fala é assim</h2>
 <p>A explicação de cada decisão, para ela poder improvisar se o tempo apertar ou se a professora cortar.</p>
