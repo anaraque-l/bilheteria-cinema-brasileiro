@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O projeto contado do começo ao fim</title>
+<style>
+:root {
+  --fundo: #fbfaf7; --papel: #ffffff; --texto: #1d1c1a; --suave: #5c5a55;
+  --linha: #e2ded5; --destaque: #7a4b16; --marca: #fdf3e0; --marca-linha: #e0b870;
+  --codigo-fundo: #f1eee8;
+}
+:root:not([data-theme="light"]) { }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+    --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+    --codigo-fundo: #262319;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+  --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+  --codigo-fundo: #262319;
+}
+* { box-sizing: border-box; }
+figure { margin: 2rem 0; }
+figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--linha); border-radius: 4px; background: var(--papel);
+}
+figcaption {
+  margin-top: 0.6rem; color: var(--suave);
+  font-size: 0.92rem; line-height: 1.5;
+}
+body {
+  margin: 0; background: var(--fundo); color: var(--texto);
+  font: 17px/1.68 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 16px 6rem; }
+h1 {
+  font-size: 1.95rem; line-height: 1.22; margin: 0 0 1.6rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.32rem; margin: 3rem 0 1rem; padding-top: 1.4rem;
+  border-top: 1px solid var(--linha); letter-spacing: -0.005em;
+}
+h3 { font-size: 1.08rem; margin: 2.1rem 0 .7rem; color: var(--destaque); }
+p { margin: 0 0 1.05rem; }
+ul, ol { margin: 0 0 1.05rem; padding-left: 1.4rem; }
+li { margin-bottom: .5rem; }
+strong { font-weight: 700; }
+blockquote {
+  margin: 0 0 1.6rem; padding: .85rem 1.1rem; background: var(--papel);
+  border-left: 3px solid var(--destaque); border-radius: 0 4px 4px 0;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.55; color: var(--suave);
+}
+blockquote p { margin: 0 0 .4rem; }
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: .85em; background: var(--codigo-fundo); padding: .12em .38em;
+  border-radius: 3px;
+}
+.tabela { overflow-x: auto; margin: 0 0 1.6rem; }
+table {
+  border-collapse: collapse; width: 100%;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.5;
+}
+th, td {
+  text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--linha);
+  vertical-align: top;
+}
+th { font-weight: 600; color: var(--suave); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+.lacuna {
+  display: block; margin: 0 0 1.05rem; padding: .6rem .85rem;
+  background: var(--marca); border: 1px dashed var(--marca-linha);
+  border-radius: 5px;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .85rem; line-height: 1.5; color: var(--texto);
+}
+.lacuna b { color: var(--destaque); }
+.lacuna .de { color: var(--suave); }
+hr { border: none; border-top: 1px solid var(--linha); margin: 2.4rem 0; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  main { padding: 2.2rem 16px 4rem; }
+  h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>O projeto contado do começo ao fim</h1>
+<p>Grupo 11, CIN0144. Esta página conta a história do trabalho inteiro, com analogias no lugar do vocabulário técnico, e marca em destaque a parte da Pessoa 2, que é o kNN e a MLP. Todo número aqui é o mesmo do relatório final.</p>
+<h2>Capítulo 1. A pergunta de alguém que precisa decidir hoje</h2>
+<p>Imagine uma sala em Brasília, em 2019. Sobre a mesa, projetos de filme pedindo fomento público. Quem decide não tem bola de cristal: o filme vai estrear daqui a dois ou três anos, e tudo que existe agora é um papel com gênero, diretor, produtora, distribuidora e orçamento pedido.</p>
+<p>A nossa pergunta é se um modelo, vendo só esse papel, consegue separar os filmes que vão encontrar plateia dos que não vão.</p>
+<blockquote><p>É adivinhar se um restaurante vai lotar olhando o cardápio, o bairro e quem é o dono. Nada de olhar a fila na porta, porque a fila só aparece depois.</p></blockquote>
+<p>A matéria-prima são 2.626 longas lançados em sala entre 1995 e 2024, de dados abertos da ANCINE. Tirando os que não têm público informado e os de 1995, que não têm ano anterior para servir de régua, sobram <strong>2.590 filmes</strong>.</p>
+<h2>Capítulo 2. O que o modelo tem direito de ver</h2>
+<p>Dezoito informações por filme, todas disponíveis antes da estreia: gênero, se é documentário ou ficção, quem distribui, quem produz, quem dirige, se teve fomento e quantos contratos, o ano, e o histórico de cada um desses nomes, ou seja, quantos filmes a distribuidora já lançou e como foram.</p>
+<p>E uma lista do que ficou proibido: número de salas, bilheteria da primeira semana, crítica, boca a boca. Tudo isso é consequência do sucesso, não causa. Usar seria colar.</p>
+<blockquote><p>Dois filmes podem ser idênticos no papel e terminar em lugares opostos. Nenhum modelo acerta esses dois. Não é defeito do modelo, é o teto da pergunta.</p></blockquote>
+<h2>Capítulo 3. O que conta como sucesso</h2>
+<p>Aqui veio a primeira surpresa. Público não é uma variável comportada: <strong>1% dos filmes leva 36% do público, e 10% levam 91%</strong>. A metade de baixo some.</p>
+<p>Isso derruba a ideia de usar um número fixo de ingressos. E derruba também a mediana global, porque o mercado encolheu: 85,6% dos filmes dos anos 1990 estariam acima dela, contra 26,3% dos anos 2020. O modelo aprenderia o calendário, não o filme.</p>
+<p>A régua que adotamos é outra: um filme é sucesso quando o público dele passa do <strong>percentil 75 dos filmes brasileiros do ano anterior</strong>.</p>
+<blockquote><p>A banca que julga é a turma do ano passado. Um filme de 2004 e um de 2022 são medidos cada um contra os seus contemporâneos, e o limiar já está publicado no dia da estreia.</p></blockquote>
+<p>Com essa régua, <strong>25,3% são sucesso</strong>. Três em cada quatro não são.</p>
+<h2>Capítulo 4. Como medir sem se enganar</h2>
+<p>Treinar e testar nos mesmos filmes é estudar com o gabarito na mão: o resultado sai ótimo e não significa nada. Então:</p>
+<ol><li>Embaralhamos os 2.590 filmes e cortamos em dez pacotes do mesmo tamanho, cada um com a mesma proporção de sucessos.</li><li>Treinamos com nove e testamos no décimo.</li><li>Repetimos dez vezes, trocando qual pacote fica de fora.</li></ol>
+<p>Cada filme é julgado uma vez, por um modelo que nunca o viu.</p>
+<p>Só que todo modelo tem botões para regular, e escolher a posição dos botões olhando o teste é voltar ao gabarito. Então a escolha dos botões acontece <strong>dentro</strong> do pacote de treino, com uma segunda validação cruzada de cinco pacotes. Isso se chama validação cruzada aninhada: uma por fora para medir, outra por dentro para escolher.</p>
+<blockquote><p>Uma banca interna escolhe o candidato e só depois o apresenta ao avaliador externo. O avaliador nunca participou da escolha.</p></blockquote>
+<p>A mesma disciplina vale para o preparo dos dados: média, desvio e codificação de categorias são calculados só no treino. Senão o teste vaza para dentro do treino sem ninguém notar.</p>
+<h2>Capítulo 5. Os oito candidatos</h2>
+<p>Cada integrante do grupo ficou com um conjunto de modelos. Apresentando todos em uma frase e uma imagem:</p>
+<p><strong>Regressão logística</strong> (Pessoa 1). Dá um peso a cada informação, soma e vira probabilidade.</p>
+<blockquote><p>É uma ficha de pontos: distribuidora grande vale tanto, documentário desconta tanto. Dá para ler a ficha e entender a decisão.</p></blockquote>
+<p><strong>Naive Bayes</strong> (Pessoa 1). Pergunta, para cada informação isolada, quão comum ela é entre sucessos e entre fracassos, e multiplica tudo fingindo que as informações não se relacionam.</p>
+<blockquote><p>Finge que distribuidora e gênero são independentes, o que é falso. Ainda assim funciona, e é o mais rápido dos oito.</p></blockquote>
+<p><strong>Árvore de decisão</strong> (Pessoa 3). Uma sequência de perguntas de sim ou não até a resposta.</p>
+<blockquote><p>O fluxograma do posto de saúde. Fácil de desenhar, fácil de explicar, e frágil: muda um pouco a base e a árvore sai outra.</p></blockquote>
+<p><strong>Floresta, bagging e boosting</strong> (Pessoa 3). Três maneiras de juntar muitas árvores em vez de confiar numa só.</p>
+<blockquote><p>Bagging e floresta são um júri: muitos jurados independentes, voto médio. Boosting é o aluno refazendo a prova, concentrado justamente nas questões que errou.</p></blockquote>
+<p><strong>kNN e MLP</strong> (Pessoa 2). Os dois do capítulo seguinte.</p>
+<h2>Capítulo 6. A parte da Pessoa 2: kNN e MLP</h2>
+<p>Esta seção é a parte da Ana Raquel, e é a que ela defende na apresentação.</p>
+<h3>O kNN, o modelo que não aprende, só lembra</h3>
+<p>O kNN não constrói teoria nenhuma. Ele guarda a base inteira e, diante de um filme novo, procura os filmes mais parecidos e olha quantos deles deram certo.</p>
+<blockquote><p>É perguntar aos vizinhos. A opinião é dos 41 mais próximos, e o filme novo recebe a média deles.</p></blockquote>
+<p>O 41 não foi escolhido no chute: a busca interna testou 208 combinações de número de vizinhos, tipo de distância e peso, e o que mais apareceu nas dez buscas foi <strong>k = 41, distância euclidiana, pesos uniformes</strong>.</p>
+<p>E aqui está a parte mais bonita do kNN, que é também a lição que ele dá ao projeto inteiro:</p>
+<blockquote><p>Para o kNN, "parecido" quer dizer "perto". E perto depende da régua. Se uma coluna é o ano, que vai de 1995 a 2024, e outra é um indicador de zero ou um, a distância entre dois filmes é decidida quase só pelo ano. As outras dezessete informações somem.</p></blockquote>
+<p>Por isso <strong>padronizar as colunas vale 0,053 de área sob a curva para o kNN</strong>, o maior ganho por mérito próprio de todos os oito modelos. Ele mede distância, então a escala é a vida dele.</p>
+<p>Resultado: <strong>AUC de 0,8714</strong>, sexto colocado, dentro do grupo que o teste estatístico não separa dos primeiros. E um perfil de custo invertido: o kNN é o mais barato de treinar e o <strong>mais caro de consultar</strong>, porque a conta só acontece na hora da pergunta.</p>
+<blockquote><p>Ele adia o trabalho. É o aluno que não estuda durante o semestre e lê tudo na hora da prova.</p></blockquote>
+<h3>A MLP, a rede que pode inventar combinações</h3>
+<p>A MLP é a única dos oito que pode criar, sozinha, combinações que ninguém programou, do tipo "documentário com fomento e distribuidora grande". Ela tem uma camada escondida de unidades que recombinam as informações, e os pesos vão sendo ajustados aos poucos até o erro parar de cair.</p>
+<blockquote><p>Ninguém escreve a regra. A rede tateia, erra, corrige, e no fim tem uma regra que funciona e que ninguém consegue ler.</p></blockquote>
+<p>A busca testou 25 configurações sorteadas de um espaço de 1.120, e a que mais apareceu foi pequena: <strong>uma camada de 16 unidades, regularização 10, taxa 0,001</strong>. Com 2.331 filmes de treino por pacote, rede grande só decora.</p>
+<p>Resultado: <strong>AUC de 0,8760</strong>, quinto colocado, à frente do kNN e atrás da logística por três décimos de milésimo, o que na prática é empate.</p>
+<p>E aqui veio a surpresa que a Pessoa 2 precisa saber defender:</p>
+<blockquote><p>A teoria diz que rede neural sofre com escala, igual ao kNN. A medição diz que <strong>a MLP ganhou só 0,0020 com padronização</strong>, praticamente nada, ficando junto dos modelos que são indiferentes a escala.</p></blockquote>
+<p>A explicação é que a regularização da MLP foi reajustada dentro de cada combinação testada. Ou seja, quando os dados chegavam em escala ruim, a busca interna compensava escolhendo outra regularização. A rede não é imune à escala: ela foi socorrida pelo protocolo.</p>
+<p>Isso tem uma consequência honesta que está escrita no relatório: o pré-processamento da MLP foi herdado de uma grade que tinha sido medida com o kNN, e <strong>a herança não se confirmou onde mais se esperava dela</strong>.</p>
+<h3>O que a Pessoa 2 leva de lição</h3>
+<p>Os dois modelos dela estão nas pontas opostas do mesmo eixo. O kNN é todo geometria e nenhuma teoria, e por isso depende inteiramente de como o espaço foi construído. A MLP é toda teoria ajustável, e por isso consegue se adaptar quando o espaço está ruim.</p>
+<blockquote><p>Um depende da régua. O outro refaz a si mesmo quando a régua está torta.</p></blockquote>
+<p>E os dois, apesar disso, terminam separados por 0,005 de área sob a curva. Que é o tema do próximo capítulo.</p>
+<h2>Capítulo 7. O resultado, e por que ele não tem pódio</h2>
+<p>A maior área sob a curva é da floresta: <strong>0,883</strong>. A distância do primeiro ao oitavo colocado é de <strong>0,030</strong>.</p>
+<p>E aqui está o achado central do trabalho: essa distância de 0,030 é <strong>menor que a variação do próprio oitavo colocado só por trocar a partição</strong>, que é 0,031.</p>
+<blockquote><p>Oito corredores chegam separados por meio segundo, e o cronômetro tem erro de um segundo. Dizer quem venceu é falar do cronômetro, não dos corredores.</p></blockquote>
+<p>O teste de Friedman confirma que existe diferença em algum lugar, e o pós-teste de Nemenyi diz onde: de 28 pares possíveis, só <strong>sete</strong> são separáveis, e todos os sete envolvem a árvore sozinha ou o Naive Bayes. Os seis primeiros não se distinguem entre si, e o kNN e a MLP estão nesses seis.</p>
+<p>A resposta honesta não é um vencedor, são três grupos: conjuntos de árvores na frente, logística, MLP e kNN colados neles, árvore sozinha e Naive Bayes atrás.</p>
+<h2>Capítulo 8. A reviravolta: o preparo pesa mais que o modelo</h2>
+<p>Testamos, para cada modelo, dezesseis combinações de quatro decisões de preparo: padronizar ou não, codificar categorias de um jeito ou de outro, balancear ou não, reduzir dimensão ou não.</p>
+<p>Entre a melhor e a pior combinação a área sob a curva varia de <strong>0,135 a 0,260</strong>, conforme o modelo. Entre o melhor e o pior dos oito modelos, varia 0,030.</p>
+<blockquote><p>Preparar os dados pesa de quatro a nove vezes mais do que escolher o algoritmo. É discutir a marca do forno e esquecer de pré-aquecer.</p></blockquote>
+<p>E o preparo estraga muito mais do que melhora: a melhor combinação rende entre 0,004 e 0,056, e a pior custa entre 0,118 e 0,250. O arranjo que destrói tudo não é uma técnica isolada, é uma combinação: projetar em componentes principais <strong>sem ter padronizado antes</strong>. Nessa hora a coluna de maior número manda sozinha e o filme desaparece.</p>
+<h2>Capítulo 9. E se o futuro não parecer com o passado?</h2>
+<p>Os dez pacotes misturam anos, então um filme de 2015 pode ser previsto por um modelo que já viu</p>
+<ol><li>Isso é otimista, porque na vida real só existe o passado.</li></ol>
+<p>Refizemos em ordem cronológica: treino até 2017, teste de 2018 em diante. Todos pioram, de <strong>0,056 a 0,087</strong>, e o pódio troca: o boosting passa à frente da floresta.</p>
+<blockquote><p>A ordem dos primeiros é instável. O fundo não se mexe: árvore sozinha e Naive Bayes continuam em último nas duas formas de medir.</p></blockquote>
+<h2>Capítulo 10. O que fica</h2>
+<p>Dá para prever, mas em parte. Com 10% de falsos positivos os conjuntos de árvores encontram <strong>71% dos sucessos</strong>: serve para montar uma lista de prioridades, não para decidir sozinho.</p>
+<p>Os oito se apoiam nas mesmas três informações: <strong>quem distribui, o gênero, e o histórico da distribuidora</strong>. Os atributos de fomento quase somem diante disso.</p>
+<p>E os oito erram no mesmo lugar. Documentário tem 5,6% de sucesso pela régua adotada, e nenhum dos oito encontra mais de 10% dos documentários de sucesso, contra 64% a 84% na ficção. Uma régua só para gêneros que não disputam o mesmo público.</p>
+<blockquote><p>A conclusão do trabalho não é "o melhor modelo é X". É que, com dezoito informações de antes da estreia, o teto está nos dados e não no algoritmo, e que quem prepara os dados com cuidado ganha mais do que quem troca de modelo.</p></blockquote>
+</main>
+</body>
+</html>
