@@ -73,6 +73,7 @@ h2 {
   border-top: 1px solid var(--linha); letter-spacing: -0.005em;
 }
 h3 { font-size: 1.08rem; margin: 2.1rem 0 .7rem; color: var(--destaque); }
+h4 { font-size: .98rem; margin: 1.7rem 0 .5rem; color: var(--texto); }
 p { margin: 0 0 1.05rem; }
 ul, ol { margin: 0 0 1.05rem; padding-left: 1.4rem; }
 li { margin-bottom: .5rem; }
@@ -179,11 +180,11 @@ SOBRIO = """
     --codigo-fundo: #f2f2f2;
   }
 }
-body, h1, h2, h3, figcaption, table, th, td, .nota {
+body, h1, h2, h3, h4, figcaption, table, th, td, .nota {
   font-family: Arial, Helvetica, sans-serif;
 }
 body { font-size: 15px; line-height: 1.55; }
-h1, h2, h3 { color: #000000; }
+h1, h2, h3, h4 { color: #000000; }
 code, pre { font-family: "Courier New", monospace; }
 """
 
@@ -205,12 +206,24 @@ def converter(texto, mover=None):
             saida.append("<h1>%s</h1>" % linha(crua[2:].strip()))
             i += 1
             continue
+        if crua.startswith("#### "):
+            saida.append("<h4>%s</h4>" % linha(crua[5:].strip()))
+            i += 1
+            continue
         if crua.startswith("### "):
             saida.append("<h3>%s</h3>" % linha(crua[4:].strip()))
             i += 1
             continue
         if crua.startswith("## "):
             saida.append("<h2>%s</h2>" % linha(crua[3:].strip()))
+            i += 1
+            continue
+        # qualquer outro nivel de titulo. sem esta saida o laco nao avanca,
+        # porque o bloco de paragrafo tambem recusa linha que comeca com #
+        if crua.startswith("#"):
+            nivel = min(len(crua) - len(crua.lstrip("#")), 6)
+            saida.append("<h%d>%s</h%d>"
+                         % (nivel, linha(crua.lstrip("#").strip()), nivel))
             i += 1
             continue
         if crua.strip() in ("---", "***", "___"):

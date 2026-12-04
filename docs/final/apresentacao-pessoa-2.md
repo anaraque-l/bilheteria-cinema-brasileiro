@@ -341,17 +341,314 @@ crítica é 3,320 postos, e os seis primeiros não chegam lá.
 > É um cronômetro que erra um segundo tentando separar corredores que chegaram com meio segundo
 > de diferença. Dizer quem ganhou seria falar do cronômetro.
 
-### Três perguntas prováveis, e a resposta de cada uma
+### O que ela pode perguntar, e a resposta de cada uma
 
-**"Por que k igual a 41, que é um número alto?"** Porque a base tem 2.590 filmes e 25,3% de
-positivos. Vizinhança pequena pega ruído; com 41 a decisão é a proporção de sucessos num bairro
-razoável. E o 41 não foi escolhido por ela, foi o que mais apareceu nas dez buscas internas.
+Tudo o que está aqui sai do relatório e dos arquivos que a execução oficial grava. Nenhum
+número foi estimado. As perguntas estão agrupadas por tema; as dos dois últimos grupos são as
+da minha parte e são as mais prováveis de virem para mim.
 
-**"A MLP não ter sofrido com escala não é um erro de implementação?"** Não, e a prova está na
-mesma tabela: os quatro modelos baseados em árvore dão exatamente zero até a quarta casa, que é
-o que a teoria manda sair. Se a conta estivesse errada, não acertaria justo onde dá para
-conferir. O que aconteceu com a MLP foi a regularização ser reajustada dentro de cada célula.
+#### Base, alvo e amostra
 
-**"Vocês não deviam ter escolhido um vencedor?"** A diferença do primeiro para o oitavo é
-0,030, e o desvio do oitavo entre partições é 0,031. Apontar um vencedor seria falar sobre a
-partição, não sobre os modelos. Por isso a conclusão é de grupos.
+**"Quantos filmes e de onde?"** 2.626 filmes da ANCINE, de 1995 a 2024, com 35 colunas na forma
+bruta. Ficam 2.590 com alvo definido: 22 saem por não ter público registrado e 14 por serem de
+1995, o primeiro ano, que não tem ano anterior para calcular o limiar. Dos 35 campos, 18 viram
+atributos: 12 numéricos, 4 nominais e 2 ordinais.
+
+**"Como vocês definiram sucesso?"** Um filme é sucesso se o público dele passa do percentil 75
+do público dos filmes brasileiros do ano anterior. O limiar é móvel, um por ano.
+
+**"Por que não usar a mediana global?"** Porque o mercado mudou demais. Com mediana global,
+85,6% dos filmes dos anos 1990 seriam sucesso e só 26,3% dos anos 2020. O alvo mediria década,
+não filme. Com o limiar móvel a proporção de positivos fica entre 23,0% e 29,1% por década.
+
+**"Então o alvo está equilibrado?"** Por década sim, por ano não. O ano mais baixo é 2020 com
+10,2% e o mais alto é 2021 com 34,9%. A pandemia derrubou o público de 2020 e o limiar daquele
+ano veio de 2019, que foi normal.
+
+**"A base é desbalanceada?"** 25,3% de positivos. É desbalanceio moderado, nada próximo de
+fraude ou doença rara. Testamos reamostragem mesmo assim e ela não ajudou em nenhum modelo.
+
+**"Como é a distribuição do público?"** Mediana 2.806 e média 148.399, assimetria 10,0 e curtose
+135,2. O 1% de cima concentra 36% do público total e a metade de baixo concentra 0,28%. É por
+isso que o problema é de classificação e não de regressão: prever o número exato numa cauda
+dessas não produz nada usável.
+
+**"Por que o percentil 75 e não outro?"** É convenção, e dizemos isso na seção de limitações.
+Tem apoio empírico: uma mistura de duas gaussianas ajustada ao logaritmo do público separa os
+dois grupos no percentil 68,7, perto do 75. Mas é escolha nossa, e um corte diferente poderia
+mudar as ordens.
+
+**"Faltava muito dado?"** Fora dos históricos, 0,46%. Nos históricos a falta é alta e é
+estrutural: 67,9% em histórico de direção, 59,6% em produtora e 20,8% em distribuidora. Mais de
+99,8% dessas faltas são estreias, gente que não tinha filme anterior. Não é dado perdido, é
+dado que não existe.
+
+**"E a cardinalidade das categorias?"** Distribuidora tem 455 categorias e 278 delas aparecem em
+um único filme. Direção tem 1.738. É por isso que usamos codificação por alvo com validação
+cruzada interna em vez de uma coluna por categoria.
+
+#### Protocolo, vazamento e reprodutibilidade
+
+**"Como foi a validação?"** Validação cruzada aninhada: 10 partições externas estratificadas
+para medir e 5 internas para escolher hiperparâmetro, critério AUC, semente 42. Cada partição
+de treino tem 2.331 filmes.
+
+**"Por que aninhada e não uma validação só?"** Porque escolher hiperparâmetro olhando o mesmo
+conjunto em que você depois reporta o resultado é contaminar a medida. A banca interna escolhe,
+a externa mede, e a externa nunca foi vista durante a escolha.
+
+**"Onde poderia ter vazamento?"** Em três lugares, e os três estão fechados. Padronização,
+imputação e codificação por alvo ficam todas dentro do pipeline, então são ajustadas só no
+treino de cada partição. A codificação por alvo em específico usa validação cruzada interna,
+senão cada categoria carregaria o próprio rótulo. E a reamostragem, quando entra, entra pelo
+`imbalanced-learn`, que a aplica só no treino.
+
+**"Os históricos não vazam o futuro?"** Não. Histórico de distribuidora, produtora e direção é
+calculado só com filmes anteriores ao filme em questão. São atributos conhecíveis antes da
+estreia, que é a restrição do trabalho inteiro.
+
+**"Dá para reproduzir?"** O ambiente está registrado: Linux x86-64, Python 3.12.16,
+scikit-learn 1.9.1, NumPy 2.5.5, pandas 3.1.2, imbalanced-learn 0.14.2, semente 42. Duas
+execuções oficiais, 80 avaliações externas cada. Registramos também uma diferença honesta: o
+kNN com k igual a 7 da entrega anterior deu 0,8373897574 no Windows e 0,8374368605 aqui. A
+diferença de ambiente é hipótese, não causa confirmada.
+
+**"Por que AUC como critério?"** Porque ela não depende do corte. Acurácia num problema com
+25,3% de positivos premia quem chuta tudo negativo. A AUC mede se o modelo ordena os filmes
+certo, que é o que interessa para quem vai escolher onde pôr dinheiro.
+
+#### Resultados e teste estatístico
+
+**"Qual foi o melhor modelo?"** Pela média, a floresta, com 0,8833. Mas a resposta honesta é
+que não há um melhor: do primeiro ao oitavo há 0,0299 de AUC, e o desvio do oitavo entre
+partições é 0,0306. A diferença entre os modelos é menor que a variação de um mesmo modelo
+entre partições.
+
+**"O teste de Friedman deu o quê?"** Estatística 36,03 com 7 graus de liberdade e p igual a
+7,1 vezes 10 elevado a menos 6. Então há diferença em algum lugar entre os oito.
+
+**"E o Nemenyi?"** Distância crítica 3,320 para 8 modelos e 10 partições. Ele separa 7 dos 28
+pares, e todos os 7 envolvem árvore ou Naive Bayes. Os seis do topo não se separam entre si.
+
+**"Friedman rejeitou mas Nemenyi quase não separa. Isso não é contradição?"** Não. Friedman
+pergunta se existe alguma diferença no conjunto e Nemenyi pergunta quais pares resistem a
+correção por comparações múltiplas. O primeiro é mais sensível que o segundo por construção.
+A leitura conjunta é: há diferença, e ela está entre os dois do fim e o resto.
+
+**"Boosting tem a melhor ordem média e floresta a melhor AUC média. Qual vale?"** Os dois
+medem coisas diferentes. Ordem média 2,7 do boosting contra 2,8 da floresta; AUC média difere
+em 0,0006. O boosting é um pouco mais consistente partição a partição e a floresta tem média
+um fio mais alta. Nenhum dos dois é uma vitória.
+
+**"Por que o bagging tem a melhor acurácia e não é o melhor em AUC?"** Acurácia 0,8510, a maior
+de todas, e terceiro lugar em AUC. São perguntas diferentes: acurácia depende do corte de 0,5 e
+AUC não. Um modelo pode acertar mais no corte e ordenar pior.
+
+**"O Naive Bayes é o pior?"** É o último em AUC e em precisão, e o primeiro em revocação, com
+0,7264. Ele erra para o lado de dizer sucesso. Se o custo de perder um sucesso for alto, ele
+deixa de ser o pior.
+
+**"O p do Friedman é confiável?"** Não inteiramente, e dizemos isso. Dois conjuntos de treino
+de uma validação de 10 partições compartilham cerca de 89% dos filmes, então as medidas não
+são independentes e o teste rejeita mais do que deveria. O p verdadeiro é maior que o
+reportado, o que reforça a conclusão de empate em vez de enfraquecê-la.
+
+#### Pré-processamento e ablação
+
+**"O que é a ablação de vocês?"** Um fatorial 2 elevado a 4: quatro técnicas ligadas e
+desligadas em todas as combinações, escala, codificação, balanceamento e seleção por
+componentes principais. 16 células por modelo, oito modelos.
+
+**"Por que fatorial e não tirar uma técnica de cada vez?"** Porque as técnicas interagem. A
+interação entre escala e projeção em componentes principais é maior que qualquer efeito
+principal nos oito modelos. Medir uma por vez teria reportado a média de dois contextos opostos
+em oito casos de oito.
+
+**"Qual técnica mais pesa?"** A escala, e varia muito por modelo: 0,1513 na logística, 0,1087
+no kNN, 0,1010 na MLP, e só 0,0505 na floresta. Os modelos de distância e de gradiente sentem,
+as árvores não.
+
+**"E a projeção em componentes principais?"** Ela custa em todos: de menos 0,0584 a menos
+0,1156 de AUC. Reduzir dimensão aqui joga fora sinal. Mas o custo some quando a matriz está
+padronizada: sobre matriz não padronizada custa de 0,112 a 0,244, sobre padronizada custa quase
+nada, e em dois modelos o sinal até inverte.
+
+**"Por que isso acontece?"** É geométrico. A componente principal maximiza variância, e sem
+padronização a variância é dominada pela coluna de maior escala bruta. A primeira componente
+vira quase essa coluna sozinha. É um argumento que vale para qualquer modelo, e por isso não há
+exceção nos oito.
+
+**"O balanceamento não ajudou mesmo?"** Efeitos entre menos 0,0174 e mais 0,0011. Nenhum ganho
+em nenhum modelo. Com 25,3% de positivos não havia o que corrigir.
+
+**"Nem todos os modelos reajustam hiperparâmetro na ablação?"** Cinco dos oito reajustam, numa
+grade reduzida dentro de cada célula. Três entram congelados por custo: bagging, boosting e
+floresta. Para esses três o efeito medido é limite inferior, porque parte do que a técnica
+tiraria poderia ser recuperada por reajuste.
+
+#### Robustez temporal e troca de alvo
+
+**"Vocês testaram num cenário real, com o futuro separado?"** Sim. Treino até 2017, teste de
+2018 em diante. Todos os oito caem: as 10 partições superestimam a AUC em 0,056 a 0,087.
+
+**"Isso não invalida os resultados principais?"** Não invalida, dimensiona. O otimismo é
+conhecido e está reportado. E a ordem sobrevive em parte: árvore e Naive Bayes, os dois
+excluídos do empate, continuam últimos e ficam quase quatro pontos abaixo do sexto. A
+correlação de Spearman entre as duas ordens é 0,71, com p igual a 0,047.
+
+**"Quem ganha no teste temporal?"** O boosting, com 0,824. Mas seis modelos cabem em 0,013 de
+AUC, num único conjunto de teste e sem desvio para dizer se a diferença é real. O kNN fica em
+0,815 e a MLP em 0,816.
+
+**"A revocação temporal não é preocupante?"** É, e é o resultado mais desconfortável do
+trabalho. No corte de 0,5 a MLP encontra 31,8% dos sucessos de 2018 em diante e o kNN 35,8%. A
+AUC cai pouco e a revocação cai muito, o que diz que a ordenação sobrevive mas o corte de 0,5
+não. Em uso real o corte teria de ser recalibrado.
+
+**"Por que o teste temporal é mais difícil?"** Porque inclui 2020, com 10,2% de sucessos, e
+2021, com 34,9%. A prevalência muda sob os pés do modelo. Registramos a prevalência junto do
+resultado justamente para que a queda não seja confundida com isso.
+
+#### Interpretabilidade
+
+**"Em que os modelos se apoiam?"** Distribuidora, gênero e histórico da distribuidora estão
+entre os cinco primeiros por permutação nos oito modelos, e são os três maiores coeficientes da
+logística. Distribuidora soma 0,66, gênero 0,59, histórico da distribuidora 0,41 e ano 0,29.
+
+**"Modelos tão diferentes concordam sobre isso?"** Concordam no sinal principal, que é aditivo.
+A correlação de Spearman entre permutação e coeficientes da logística é 0,95 na MLP, 0,64 no
+kNN e 0,49 no Naive Bayes, todas com p abaixo de 0,05. O que as árvores fazem de diferente está
+na cauda, em interação e limiar com atributos que pesam pouco.
+
+**"Isso quer dizer que a distribuidora causa o sucesso?"** Não. Importância por permutação diz
+em que o modelo se apoia, não o que faz um filme ter público. A distribuidora grande pega os
+filmes que já iam bem, e as duas coisas andam juntas sem que uma explique a outra.
+
+**"E os documentários?"** São 908 filmes com 5,6% de taxa de sucesso, e nenhum modelo encontra
+mais de 10% deles. Bagging, floresta, kNN e MLP encontram 2,0%. Em ficção a revocação vai de
+63,7% no kNN a 84,3% na logística. É um subgrupo onde o trabalho falha, e isso está escrito.
+
+#### Custo
+
+**"Quanto custou rodar isso?"** A busca inteira levou cerca de 47 minutos, somando as 10
+partições externas. Floresta e bagging sozinhos são 72% desse tempo: 860,7 e 1.177,5 segundos
+contra 17,3 do Naive Bayes.
+
+**"E o kNN e a MLP?"** kNN 215,6 segundos de busca e MLP 193,9. Mas a composição é oposta: no
+kNN só 59% do tempo é ajuste, a menor fração dos oito, e na MLP 97%, a maior. O kNN gasta
+prevendo e a MLP gasta treinando.
+
+**"Isso importa na prática?"** Para este trabalho, pouco: a predição mais cara custa 0,084
+segundo por mil filmes. Num cenário com milhões de consultas por dia a conta mudaria, e aí o
+perfil do kNN seria o problema.
+
+#### kNN, a minha parte
+
+**"Por que k igual a 41?"** Porque a base tem 2.590 filmes e 25,3% de positivos. Vizinhança
+pequena pega ruído; com 41 a decisão é a proporção de sucessos num bairro razoável. E o 41 não
+foi escolhido por mim: foi o valor que mais apareceu nas dez buscas internas.
+
+**"Como foi a busca do k?"** Grade de 208 pontos: 26 valores de k, duas formas de peso, duas
+métricas e duas opções de balanceamento. Todos os k ímpares de 1 a 51.
+
+**"Por que só k ímpar?"** Para não haver empate em problema de duas classes. Com k par pode dar
+metade e metade, e aí o desempate é arbitrário.
+
+**"Qual configuração venceu?"** k igual a 41, distância euclidiana, peso uniforme, sem
+reamostragem.
+
+**"Peso uniforme não é pior que peso por distância?"** Não aqui. O peso por distância esteve na
+grade e perdeu. Com 41 vizinhos e muita variável categórica codificada, as distâncias dentro da
+vizinhança são parecidas, então pesar por elas muda pouco e adiciona variância.
+
+**"O que o kNN faz exatamente?"** Ele não treina nada. Guarda os 2.331 filmes de treino, e para
+um filme novo calcula a distância euclidiana até cada um deles num espaço de 18 dimensões, pega
+os 41 mais próximos e devolve a proporção de sucessos entre eles como probabilidade.
+
+**"Por que ele é tão sensível a escala?"** Porque distância euclidiana soma diferenças ao
+quadrado. Se uma coluna varia de 0 a 30 e outra de 0 a 1, uma diferença de 29 na primeira entra
+como 841 e uma diferença máxima na segunda entra como 1. A coluna de escala maior decide quem é
+vizinho sozinha. Padronizar é pôr todas as colunas em média zero e desvio um, para que cada uma
+entre com o mesmo peso na conta.
+
+**"Quanto isso custou de fato?"** 0,1087 de AUC, o terceiro maior efeito de escala dos oito
+modelos. Sem padronização o kNN sai do empate.
+
+**"O kNN é o pior em alguma coisa?"** Ele tem o maior desvio entre partições do topo, 0,0298, e
+a revocação mais baixa em ficção, 63,7%. E a concordância dele com a logística é 0,64, bem
+abaixo dos 0,95 da MLP: ele chega perto do mesmo resultado por um caminho diferente.
+
+#### MLP, a minha parte
+
+**"O que é a MLP e o que ela tem que a logística não tem?"** É uma rede com uma camada
+escondida. A logística desenha uma única fronteira reta no espaço dos atributos; a camada
+escondida permite dobrar essa fronteira, então a MLP consegue representar combinações que uma
+reta não representa.
+
+**"Qual a arquitetura escolhida?"** Uma camada escondida com 16 unidades, regularização 10,0,
+taxa de aprendizado 0,001, sem parada antecipada e sem reamostragem.
+
+**"Por que só 16 unidades?"** Porque são 2.331 filmes de treino por partição e 18 atributos.
+Rede maior decora. A busca testou arquiteturas maiores e a de 16 venceu.
+
+**"Como vocês escolheram, se o espaço é grande?"** O espaço tem 1.120 combinações: 8
+arquiteturas, 7 valores de regularização, 5 taxas, 2 opções de parada antecipada e 2 de
+balanceamento. Rodar as 1.120 dentro de cada partição interna não cabia no orçamento, então
+sorteamos 25 por partição.
+
+**"Busca aleatória não é inferior a grade completa?"** É menos exaustiva e isso está dito.
+Mas quando poucos hiperparâmetros importam de verdade, sorteio cobre melhor a faixa de cada um
+que uma grade com o mesmo número de pontos. O boosting usou o mesmo critério, 30 de 288.
+
+**"Regularização 10,0 não é muito alta?"** É alta, e é o ponto. Ela é o freio: pune peso
+grande, então a rede fica próxima de algo quase linear. Com 2.331 filmes e sinal em boa parte
+aditivo, a rede que se segura é melhor que a rede solta.
+
+**"Por que a MLP quase não sofreu com a projeção, se rede neural é sensível a escala?"** O
+efeito de escala nela foi 0,1010, que não é pequeno. O que chamou atenção foi a projeção em
+componentes principais: com padronização o custo dela na MLP fica em mais 0,0017, praticamente
+zero. A explicação é que a regularização foi reajustada dentro de cada célula da ablação, então
+parte do dano foi absorvida pelo reajuste.
+
+**"Isso não pode ser erro de implementação?"** A prova de que não está na mesma tabela: os
+quatro modelos baseados em árvore dão exatamente 0,0000 no efeito de escala, que é o que a
+teoria manda sair, porque árvore corta por limiar e limiar não muda com reescala monótona. Se a
+conta estivesse errada, não acertaria justo onde dá para conferir.
+
+**"Como a MLP aprende?"** Por descida de gradiente: ela faz uma previsão, mede o erro, e ajusta
+cada peso um pouco na direção que diminui o erro, muitas vezes. A taxa de aprendizado de 0,001
+diz o tamanho de cada passo.
+
+**"Por que sem parada antecipada?"** Porque com regularização 10,0 a rede não chega a decorar,
+então parar cedo só tiraria treino útil. A opção esteve na busca e perdeu.
+
+**"Por que a MLP concorda tanto com a logística?"** Spearman 0,95 entre a importância por
+permutação dela e os coeficientes da logística. Faz sentido: com regularização alta, a rede
+usa pouco a capacidade de dobrar a fronteira e acaba perto de um modelo aditivo.
+
+**"Então a MLP não serviu para nada?"** Serviu para mostrar que não há ganho em não linearidade
+aqui. Ela fica em 0,8760, dentro do empate, com o quinto maior custo de busca. Um resultado
+negativo medido é resultado.
+
+#### Limitações e perguntas difíceis
+
+**"O que falta na base?"** Duração, orçamento, valor do fomento, data exata de estreia e número
+de salas na primeira semana. Salas na primeira semana seria provavelmente o atributo mais forte
+de todos, e não o temos.
+
+**"As dez partições misturam anos. Isso não é um problema?"** É, e por isso existe a validação
+temporal. A partição aleatória permite que o modelo treine com 2020 e teste em 2005, o que não
+corresponde a uso real. O número honesto do uso real é o da Tabela XII, não o da Tabela IV.
+
+**"Por que então reportar os dez folds como resultado principal?"** Porque a pergunta principal
+do trabalho é comparar oito modelos entre si, e para isso precisamos de desvio por partição e
+de teste estatístico. O teste temporal tem um único conjunto de teste e nenhum desvio.
+
+**"Se tivessem mais tempo, o que fariam?"** Três coisas: buscar os atributos que faltam, em
+especial salas na estreia; tratar documentário como problema separado, porque a base é outra;
+e recalibrar o corte por ano em vez de usar 0,5 fixo.
+
+**"Qual é a conclusão em uma frase?"** Com atributos conhecíveis antes da estreia dá para
+ordenar filmes por chance de sucesso com AUC próxima de 0,88, e seis dos oito modelos fazem
+isso igualmente bem, então a escolha entre eles deve ser por custo e interpretabilidade, não
+por desempenho.
