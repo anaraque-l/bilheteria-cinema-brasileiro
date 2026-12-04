@@ -286,7 +286,10 @@ extremos de público são o fenômeno que queremos prever, e nenhum filme saiu d
 isso. No logaritmo do público, uma mistura de duas gaussianas
 separa os filmes de circuito limitado dos lançamentos comerciais na altura do percentil
 68,7. O número de lançamentos cresceu catorze vezes entre 1995 e 2024 e o público mediano
-por filme caiu quinze vezes, boa parte por documentários de circuito limitado.
+por filme caiu quinze vezes, boa parte por documentários de circuito limitado. A Fig. 1
+mostra a distribuição e a concentração.
+
+![Fig. 1. Distribuição do público em logaritmo, com a mediana e a fronteira entre as duas populações, e a concentração do público nos filmes de maior bilheteria.](../../reports/figuras/final/fig-ar-eda-publico.png)
 
 Fora dos históricos, a maior ausência é de 0,46%, nas colunas de fomento. Nos históricos ela é
 alta, 67,9% na direção, 59,6% na produtora e 20,8% na distribuidora, e também estrutural: em
@@ -452,10 +455,10 @@ A maior AUC média é a da floresta, 0,8833, mas o melhor posto médio sobre os 
 boosting, 2,7 contra 2,8 da floresta: a floresta ganha na média e o boosting ganha na
 contagem de folds. Essa inversão já é parte do resultado, porque as duas réguas mais
 naturais discordam sobre quem é o primeiro e a diferença entre eles, 0,0006 de AUC, é trinta
-vezes menor que o desvio de qualquer um dos dois. A Fig. 1 mostra a dispersão por fold que a
+vezes menor que o desvio de qualquer um dos dois. A Fig. 2 mostra a dispersão por fold que a
 tabela de médias esconde.
 
-![Fig. 1. AUC de cada modelo em cada um dos dez folds externos. A dispersão por fold é maior que a distância entre modelos vizinhos.](../../reports/figuras/final/fig-al-modelos.png)
+![Fig. 2. AUC de cada modelo em cada um dos dez folds externos. A dispersão por fold é maior que a distância entre modelos vizinhos.](../../reports/figuras/final/fig-al-modelos.png)
 
 **1) Teste estatístico.** O enunciado não pede teste de hipótese. Fazemos o teste porque com
 oito modelos comparados sobre os mesmos folds o risco de multiplicidade é real, e porque a
@@ -489,9 +492,9 @@ terceira com kNN, árvore e Naive Bayes. A sobreposição é o resultado, não u
 apresentação: o kNN aparece nas três faixas, e o bagging, a logística e a MLP aparecem em duas.
 O que o teste autoriza a afirmar é estreito: que os três ensembles e a logística são melhores
 que o Naive Bayes, e que os dois melhores ensembles são melhores que a árvore isolada. Nada
-além disso. A Fig. 2 desenha essas faixas.
+além disso. A Fig. 3 desenha essas faixas.
 
-![Fig. 2. Diagrama de diferença crítica. Modelos ligados pela mesma barra não são separados pelo pós-teste.](../../reports/figuras/final/fig-al-diferenca-critica.png)
+![Fig. 3. Diagrama de diferença crítica. Modelos ligados pela mesma barra não são separados pelo pós-teste.](../../reports/figuras/final/fig-al-diferenca-critica.png)
 
 Quatro dos sete pares separados têm distância entre 3,5 e 3,6, contra uma diferença crítica
 de 3,320, margem de menos de 10%. A ressalva que acompanha o teste é o motivo de não
@@ -518,12 +521,12 @@ pareamento infla a régua até o ponto em que nada se separa de nada.
 
 **1) Curvas ROC.** A curva ROC mostra, para cada corte possível da probabilidade prevista, a
 fração de sucessos encontrados contra a fração de fracassos chamados de sucesso. A curva de
-cada modelo na Fig. 3 é a média vertical das dez curvas de fold, interpolada numa grade
+cada modelo na Fig. 4 é a média vertical das dez curvas de fold, interpolada numa grade
 comum, com faixa de um desvio entre folds; a AUC da legenda é a mesma da Tabela IV. As
 curvas de cada fold, uma figura por modelo, estão em
 `reports/figuras/final/fig-lf-roc-folds.png`.
 
-![Fig. 3. Curvas ROC médias dos oito modelos, com faixa de um desvio-padrão entre folds.](../../reports/figuras/final/fig-lf-roc.png)
+![Fig. 4. Curvas ROC médias dos oito modelos, com faixa de um desvio-padrão entre folds.](../../reports/figuras/final/fig-lf-roc.png)
 
 O que ler na figura é onde as curvas se separam. Duas curvas com a mesma AUC podem se
 cruzar: uma acerta mais no começo, entre os filmes de maior probabilidade, e a outra no
@@ -539,10 +542,10 @@ a curva inteira: o boosting fica igual ou um pouco acima dela em todos esses pon
 vantagem dos ensembles está no trecho que interessa a quem decide fomento, e o Naive Bayes é
 o mais fraco justamente ali.
 
-**2) Matrizes de confusão médias.** A Tabela VI e a Fig. 4 trazem a média das contagens dos
+**2) Matrizes de confusão médias.** A Tabela VI e a Fig. 5 trazem a média das contagens dos
 dez folds de teste, com corte em 0,5.
 
-![Fig. 4. Matrizes de confusão médias dos oito modelos, em contagens por fold.](../../reports/figuras/final/fig-lf-matrizes.png)
+![Fig. 5. Matrizes de confusão médias dos oito modelos, em contagens por fold.](../../reports/figuras/final/fig-lf-matrizes.png)
 
 **Tabela VI. Matriz de confusão média em contagens por fold, e as taxas que dela decorrem.**
 
@@ -689,9 +692,9 @@ arranjo rende entre 0,004 e 0,056 e o pior custa entre 0,118 e 0,250. O pré-pro
 muito mais capaz de estragar do que de melhorar, e a melhor célula dos oito contém encoding
 pelo alvo, com ou sem padronização junto.
 
-![Fig. 5. Quanto cada modelo se move quando o pré-processamento muda: a barra cinza é o pior arranjo e a azul o melhor, ambos contra a célula de referência.](../../reports/figuras/final/fig-al-sensibilidade.png)
+![Fig. 6. Quanto cada modelo se move quando o pré-processamento muda: a barra cinza é o pior arranjo e a azul o melhor, ambos contra a célula de referência.](../../reports/figuras/final/fig-al-sensibilidade.png)
 
-A Fig. 5 é a Tabela IX desenhada em torno do zero, e mostra a assimetria: as barras do pior
+A Fig. 6 é a Tabela IX desenhada em torno do zero, e mostra a assimetria: as barras do pior
 arranjo são de duas a quase quarenta vezes mais longas que as do melhor. Só no kNN e na
 logística a barra do melhor arranjo tem tamanho visível, e são os dois que ganham com
 padronização por mérito próprio.
@@ -769,7 +772,7 @@ entrega anterior essa partição separou combinações que empatavam em validaç
 baseline caiu de 0,827 para 0,588 de AUC e a melhor combinação de 0,853 para 0,793. A pergunta
 é se a ordem dos oito modelos sobrevive ao futuro.
 
-![Fig. 6. AUC nos dez folds contra AUC na partição temporal. Todos os modelos ficam abaixo da diagonal.](../../reports/figuras/final/fig-lf-robustez-temporal.png)
+![Fig. 7. AUC nos dez folds contra AUC na partição temporal. Todos os modelos ficam abaixo da diagonal.](../../reports/figuras/final/fig-lf-robustez-temporal.png)
 
 **Tabela XII. Validação temporal: treino até 2017, teste de 2018 em diante.**
 
@@ -805,7 +808,7 @@ valores de dez folds são sempre os da Tabela IV; o otimismo é o desta, contra 
 percentil 50 e no percentil 90 do ano anterior. Uma conclusão que só valha em P75 é efeito
 da definição de sucesso, não do modelo.
 
-![Fig. 7. AUC de cada modelo sob três cortes do alvo.](../../reports/figuras/final/fig-lf-robustez-limiar.png)
+![Fig. 8. AUC de cada modelo sob três cortes do alvo.](../../reports/figuras/final/fig-lf-robustez-limiar.png)
 
 **Tabela XIII. AUC por corte do alvo no público do ano anterior.**
 
@@ -832,7 +835,7 @@ significância é ausência de evidência de mudança, não prova de estabilidad
 acerto é medido separadamente nos dois gêneros. Na entrega anterior a melhor combinação
 encontrava 82,6% dos sucessos de ficção e só 11,8% dos de documentário.
 
-![Fig. 8. Acerto por gênero: ficção contra documentário, nos oito modelos.](../../reports/figuras/final/fig-lf-robustez-genero.png)
+![Fig. 9. Acerto por gênero: ficção contra documentário, nos oito modelos.](../../reports/figuras/final/fig-lf-robustez-genero.png)
 
 Na ficção, 1.627 filmes com 35,6% de sucesso, a AUC vai de 0,832 no Naive Bayes a 0,867 no
 bagging, e a revocação de 63,7% no kNN a 84,3% na logística. No documentário, 908 filmes com
@@ -851,7 +854,7 @@ não têm importância própria. Atributos correlacionados dividem a importânci
 contagem de filmes anteriores da direção pouco custa se a experiência da direção, que diz quase
 o mesmo, segue intacta.
 
-![Fig. 9. Importância por permutação: queda média de AUC ao embaralhar cada atributo, por modelo.](../../reports/figuras/final/fig-lf-importancia.png)
+![Fig. 10. Importância por permutação: queda média de AUC ao embaralhar cada atributo, por modelo.](../../reports/figuras/final/fig-lf-importancia.png)
 
 Distribuidora e gênero são os dois primeiros em todos os modelos; a distribuidora é primeira em
 sete e segunda no Naive Bayes. Embaralhá-la custa de 0,029 no Naive Bayes a 0,156 na árvore. O
@@ -862,13 +865,13 @@ quarto. Fomento e porte da distribuidora custam menos de 0,002 em quase todos: o
 está, ao menos em parte, na distribuidora e na origem do fomento. A árvore é a mais
 concentrada, com 0,156 só na distribuidora, e os ensembles espalham a dependência.
 
-**2) A árvore desenhada.** A Fig. 10 mostra os três primeiros níveis da árvore com o
+**2) A árvore desenhada.** A Fig. 11 mostra os três primeiros níveis da árvore com o
 hiperparâmetro escolhido, ajustada na base inteira só para ser lida; as regras até o sexto
 nível vão em arquivo de texto. Nos cortes, distribuidora, gênero, unidade da federação e origem
 do fomento aparecem no encoding pelo alvo, a proporção de sucesso da categoria estimada no
 treino, e os históricos em logaritmo de base dez do público.
 
-![Fig. 10. Os três primeiros níveis da árvore de decisão ajustada na base inteira.](../../reports/figuras/final/fig-lf-arvore.png)
+![Fig. 11. Os três primeiros níveis da árvore de decisão ajustada na base inteira.](../../reports/figuras/final/fig-lf-arvore.png)
 
 A árvore tem profundidade máxima 10 e pelo menos 50 filmes por folha. O primeiro corte é a
 distribuidora: 76% dos filmes têm distribuidora com proporção estimada até 0,44, e entre eles
@@ -885,7 +888,7 @@ atributo, dão uma segunda ordem de importância, a de um modelo que não vê in
 concorda com a permutação nas árvores, o sinal é aditivo; onde discorda, as árvores usam
 interação ou limiar.
 
-![Fig. 11. Coeficientes da logística contra importância por permutação, atributo a atributo.](../../reports/figuras/final/fig-lf-logistica-vs-permutacao.png)
+![Fig. 12. Coeficientes da logística contra importância por permutação, atributo a atributo.](../../reports/figuras/final/fig-lf-logistica-vs-permutacao.png)
 
 Os quatro maiores coeficientes somados por atributo são distribuidora com 0,66, gênero com
 0,59, histórico da distribuidora com 0,41 e ano com 0,29, a mesma ordem da permutação média.
@@ -932,18 +935,17 @@ vai de 0,032 segundo no kNN a 1,342 no bagging, fator de 27, e a predição mais
 segundo por mil filmes. Sobre 2.590 filmes nenhum é inviável, e o custo só morderia numa base
 ordens de grandeza maior; a medição sustenta comparação relativa, não eliminação.
 
-![Fig. 12. AUC contra custo de ajuste. Quem está embaixo e à direita não se paga.](../../reports/figuras/final/fig-al-custo.png)
+![Fig. 13. AUC contra custo de ajuste. Quem está embaixo e à direita não se paga.](../../reports/figuras/final/fig-al-custo.png)
 
 Dois perfis opostos aparecem nela. O kNN tem a menor fração de tempo no ajuste, 59%, e é o que
-mais custa por mil predições; a MLP é o oposto, com 97% no ajuste. A medição corrige a ideia de
-que o kNN ficaria em 0% de ajuste: ajustar o kNN é ajustar o pipeline inteiro, e encoding e
-padronização têm de ser estimados no treino como qualquer passo. O que ele não faz é aprender
-parâmetro de modelo.
+mais custa por mil predições; a MLP é o oposto, com 97%. O kNN não fica em 0% de ajuste porque
+ajustar o kNN é ajustar o pipeline inteiro: encoding e padronização são estimados no treino
+como qualquer passo.
 
-Duas ressalvas. O tempo de parede numa máquina só, sem isolamento, compara modelos apenas
-dentro da mesma rodada. E o primeiro fold paga o aquecimento: no boosting custou 2,79 segundos
-contra cerca de 0,55 nos outros nove, o que puxa a média de 0,563 de mediana para 0,779. A
-ordem não muda, mas o número do boosting é o menos estável da tabela.
+Duas ressalvas. O tempo de parede numa máquina só compara modelos apenas dentro da mesma
+rodada. E o primeiro fold paga o aquecimento: no boosting custou 2,79 segundos contra cerca de
+0,55 nos outros nove, o que puxa a mediana de 0,563 para média de 0,779. A ordem não muda, mas
+o número do boosting é o menos estável da tabela.
 
 Dois números da entrega anterior mudam a leitura: o custo do pré-processamento é dominado pelo
 encoding por uma coluna por categoria, 2,21 segundos contra 1,02 do encoding pelo alvo, e pela
@@ -953,16 +955,12 @@ quase de graça, e as duas mais caras não rendem.
 
 ### G. Análise dos resultados
 
-Esta subseção não repete tabela: explica por que o resultado tem a forma que tem, relacionando
-as propriedades de cada algoritmo às características da base.
-
 **1) As características da base que decidem.** Quatro propriedades medidas nas entregas
-anteriores, e é contra elas que o desempenho de cada algoritmo é interpretado.
+anteriores, contra as quais o desempenho de cada algoritmo é interpretado.
 
 O alvo é um corte numa lei de potência. O público tem cauda muito longa e o rótulo vem de um
-limiar, de modo que a fronteira de decisão não é região natural dos dados: filmes logo abaixo e
-logo acima do corte são quase idênticos nos atributos, e nenhum algoritmo os separa. Existe um
-teto de acerto que não é culpa do modelo.
+limiar, de modo que filmes logo abaixo e logo acima do corte são quase idênticos nos atributos
+e nenhum algoritmo os separa. Existe um teto de acerto que não é culpa do modelo.
 
 A prevalência é de 25,3%, e o desbalanceamento não é o problema que se esperava. É moderado, e
 foi o que fez o balanceamento render tão pouco: sintetizar minoria custou 0,0083 de AUC e
@@ -981,65 +979,56 @@ mérito próprio; bem colocado e muito sensível venceu acompanhado.
 
 As duas ordens andam juntas: a correlação de postos entre posição e amplitude é 0,71, com p
 igual a 0,047. Quem está no topo é quem menos depende do pré-processamento. A floresta vence
-sendo o modelo que menos se move quando a grade muda, com amplitude de 0,135, e o Naive
-Bayes fica em último sendo o que mais se move, com 0,260. O vencedor venceu por algoritmo,
-não por pipeline.
+com amplitude de 0,135 e o Naive Bayes fica em último com 0,260. O vencedor venceu por
+algoritmo, não por pipeline.
 
-Há uma ressalva que empurra na direção contrária: os três modelos de menor amplitude, floresta,
-boosting e bagging, são os três que entram na ablação com hiperparâmetro congelado. Congelar
-não encolhe a amplitude, aumenta, porque o modelo que não se reajusta cai mais na célula
-hostil. A amplitude pequena deles foi medida apesar desse handicap, de modo que o resultado é
-conservador, não inflado.
+Há uma ressalva contrária: os três modelos de menor amplitude, floresta, boosting e bagging,
+são os três que entram na ablação com hiperparâmetro congelado. Congelar aumenta a amplitude,
+porque o modelo que não se reajusta cai mais na célula hostil. A amplitude pequena deles foi
+medida apesar desse handicap, de modo que o resultado é conservador, não inflado.
 
-**3) Os métodos sensíveis à escala se separaram dos invariantes?** É a previsão que as
-propriedades da base autorizam: kNN e MLP dependem da geometria do espaço e deveriam liderar
-a sensibilidade; árvores e seus conjuntos decidem por limiar numa coluna de cada vez e
-deveriam ficar embaixo. A medição confirma no fator de que a previsão falava e desmente no
-agregado, e é a diferença entre as duas leituras que interessa.
+**3) Os métodos sensíveis à escala se separaram dos invariantes?** kNN e MLP dependem da
+geometria do espaço e deveriam liderar a sensibilidade; árvores e seus conjuntos decidem por
+limiar numa coluna de cada vez e deveriam ficar embaixo. A medição confirma no fator de que a
+previsão falava e desmente no agregado.
 
-No efeito da escala com a projeção desligada, condição em que a previsão faz sentido, a
-separação é exata: árvore, boosting e floresta dão 0,0000, o bagging −0,0000 e o Naive Bayes
-−0,0055, enquanto o kNN dá 0,0530 e a logística 0,0484. Na amplitude total, não: a MLP aparece
-em sexto e o kNN em terceiro, e no topo está o Naive Bayes, que é invariante a escala. A
-amplitude não mede escala, mede a distância entre a melhor e a pior célula, e a pior é a mesma
-para os oito, projeção sobre matriz não padronizada, arranjo que estraga qualquer modelo porque
-o estrago acontece antes dele. Ela mede, para todos, a profundidade do mesmo buraco.
+No efeito da escala com a projeção desligada, a separação é exata: árvore, boosting e floresta
+dão 0,0000, o bagging −0,0000 e o Naive Bayes −0,0055, enquanto o kNN dá 0,0530 e a logística
+0,0484. Na amplitude total, não: a MLP aparece em sexto e o kNN em terceiro, e no topo está o
+Naive Bayes, que é invariante a escala. A amplitude não mede escala, mede a distância entre a
+melhor e a pior célula, e a pior é a mesma para os oito, projeção sobre matriz não padronizada,
+arranjo que estraga qualquer modelo porque o estrago acontece antes dele.
 
 A lição é que sensível ao pré-processamento não é uma grandeza só: o kNN é muito sensível à
 escala e pouco ao resto, o Naive Bayes é indiferente à escala e desaba na projeção, e um
 número único por modelo esconde os dois fatos.
 
-**4) O que o empate está dizendo?** Vários modelos indistinguíveis entre si, sobre 2.590
-filmes com dezoito atributos pré-estreia, é resultado substantivo e não falta de resultado:
-sugere que o teto está nos atributos disponíveis, não na escolha do algoritmo [30]. A
-interpretabilidade reforça a leitura, porque os oito se apoiam nos mesmos três atributos e
-falham no mesmo lugar, o documentário.
+**4) O que o empate está dizendo?** Vários modelos indistinguíveis entre si, sobre 2.590 filmes
+com dezoito atributos pré-estreia, é resultado substantivo e não falta de resultado: sugere que
+o teto está nos atributos disponíveis, não na escolha do algoritmo [30]. Os oito se apoiam nos
+mesmos três atributos e falham no mesmo lugar, o documentário.
 
-**5) O vencedor temporal não é o mesmo.** A validação temporal respondeu à pergunta da
-introdução: o vencedor muda. Treinando em 1.522 filmes dos anos iniciais e testando nos 1.068
-seguintes, a floresta, de maior AUC nos dez folds, cai para quarta, e o boosting, segundo por
-AUC média e primeiro por posto médio, assume. A troca acontece dentro do bloco que o pós-teste
-já não separava: os seis primeiros ficam em 0,0127 de AUC uns dos outros na partição temporal,
-contra 0,012 nos dez folds, e a correlação de postos entre as duas fica entre 0,67 e 0,71
-conforme a coluna usada, pela divergência de quarta casa da subseção IV-D. Quem era
-indistinguível continua indistinguível, em outra ordem. O que o Nemenyi separou não se mexeu:
-árvore e Naive Bayes são os dois últimos nas duas partições, com folga de 0,037 para o sexto
-colocado.
+**5) O vencedor temporal não é o mesmo.** Treinando em 1.522 filmes dos anos iniciais e
+testando nos 1.068 seguintes, a floresta, de maior AUC nos dez folds, cai para quarta, e o
+boosting, segundo por AUC média e primeiro por posto médio, assume. A troca acontece dentro do
+bloco que o pós-teste já não separava: os seis primeiros ficam em 0,0127 de AUC uns dos outros
+na partição temporal, contra 0,012 nos dez folds, e a correlação de postos entre as duas fica
+entre 0,67 e 0,71 conforme a coluna usada. Quem era indistinguível continua indistinguível, em
+outra ordem. O que o Nemenyi separou não se mexeu: árvore e Naive Bayes são os dois últimos nas
+duas partições, com folga de 0,037 para o sexto colocado.
 
 O otimismo é real e menor que o da entrega anterior: entre as duas partições cada modelo perde
 de 0,056 a 0,087 de AUC, média de 0,068, contra 0,137 medidos em doze combinações de pré-
-processamento, incluindo um baseline que desabou de 0,827 para 0,588. Os dois números não se
-contradizem: aquele media a queda de uma grade inteira, com arranjos ruins dentro, e este a dos
-oito modelos com o pipeline da execução oficial. Escolher bem o pré-processamento reduz o
+processamento. Aquele media a queda de uma grade inteira, com arranjos ruins dentro, e este a
+dos oito modelos com o pipeline da execução oficial. Escolher bem o pré-processamento reduz o
 otimismo pela metade, não o elimina.
 
-**6) Custo e escolha.** O custo não decide nada nesta base, mas o cruzamento com o
-desempenho é desconfortável para os três primeiros: a floresta custa treze vezes o que custa
-a logística e empata com ela pelo pós-teste, e o bagging é o mais caro dos oito e também
-empata. Por acerto por segundo gasto a escolha seria a logística, que ainda entrega
-coeficientes legíveis. Se a decisão tivesse de ser tomada hoje, os candidatos são o boosting,
-por liderar a partição que se parece com o uso real, e a logística, a 0,013 dele, custando
-bem menos e sendo a única das duas que se lê.
+**6) Custo e escolha.** O custo não decide nada nesta base, mas o cruzamento com o desempenho é
+desconfortável para os três primeiros: a floresta custa treze vezes o que custa a logística e
+empata com ela pelo pós-teste, e o bagging é o mais caro dos oito e também empata. Por acerto
+por segundo a escolha seria a logística, que ainda entrega coeficientes legíveis. Hoje os
+candidatos são o boosting, por liderar a partição que se parece com o uso real, e a logística,
+a 0,013 dele, custando bem menos e sendo a única das duas que se lê.
 
 **7) Limites desta análise.** Quatro, e reais. O k-fold aleatório é otimista, e todo número
 desta seção vive dentro desse viés: o ranking compara modelos sobre o mesmo protocolo, não
