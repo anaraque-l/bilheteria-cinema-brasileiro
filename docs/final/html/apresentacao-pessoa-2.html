@@ -156,7 +156,7 @@ code, pre { font-family: "Courier New", monospace; }
 <h3>Slide 2, até 1:05</h3>
 <p>"Começo pelo kNN, o mais simples dos oito e o que mais me ensinou.</p>
 <p>Ele pergunta a 41 vizinhos. Esse 41 não foi chute: a busca testou 208 combinações dentro do pacote de treino, nunca olhando o teste.</p>
-<p>E ele tem o maior número do trabalho inteiro: padronizar as colunas vale cinquenta e três milésimos de AUC para o kNN. Nenhum outro modelo ganha tanto."</p>
+<p>E ele é o modelo que mais ganha com uma decisão de preparo: padronizar as colunas vale cinquenta e três milésimos de AUC para o kNN, mais do que para qualquer outro dos oito."</p>
 <h3>Slide 3, até 1:40</h3>
 <p>"E por que justo ele.</p>
 <p>Para o kNN, parecido quer dizer perto. E perto depende da régua. Se uma coluna é o ano, de 1995 a 2024, e a outra é um indicador de zero ou um, a distância entre dois filmes é decidida quase só pelo ano. As outras dezessete informações somem.</p>
@@ -200,7 +200,7 @@ code, pre { font-family: "Courier New", monospace; }
 <blockquote><p>É o aluno que não estuda no semestre e lê tudo na hora da prova. Barato o ano todo, caro no dia.</p></blockquote>
 <p>Isso tem consequência prática: no uso deste trabalho, que é prever filme a filme antes da estreia, a conta que se repete é a da pergunta, não a do treino.</p>
 <p><strong>E a armadilha, que é a lição do trabalho inteiro.</strong> O kNN só enxerga distância. Se o ano vai de 1995 a 2024, a diferença entre dois filmes nessa coluna pode chegar a 29. Se "recebeu fomento" é zero ou um, a diferença máxima é 1. Elevando ao quadrado, 29 ao quadrado é 841 e 1 ao quadrado é 1. O ano decide quase sozinho quem é vizinho de quem, e as outras dezessete informações somem dentro da raiz.</p>
-<p>Padronizar é pôr todas as colunas na mesma escala, cada uma com média zero e desvio um, para que nenhuma mande mais que a outra só por causa da unidade em que foi escrita. Isso vale 0,053 de AUC para o kNN, o maior ganho por mérito próprio entre os oito modelos.</p>
+<p>Padronizar é pôr todas as colunas na mesma escala, cada uma com média zero e desvio um, para que nenhuma mande mais que a outra só por causa da unidade em que foi escrita. Isso vale 0,053 de AUC para o kNN, o maior ganho de padronização sozinha entre os oito modelos. Sem projeção em componentes principais, a logística ganha 0,048 e os outros seis ficam perto de zero.</p>
 <h3>A MLP por dentro</h3>
 <p><strong>O que é.</strong> Perceptron de múltiplas camadas. Os dezoito atributos entram, passam por uma camada escondida de 16 unidades, e saem como uma nota. Cada unidade da camada escondida é uma conta: multiplica cada atributo por um peso, soma tudo e passa o resultado por uma função que dobra a reta. É essa dobra que permite à rede representar o que uma reta não representa.</p>
 <blockquote><p>Cada unidade escondida é uma pergunta que a rede inventou sozinha, do tipo "é documentário com fomento e distribuidora grande?". Ninguém escreveu essa pergunta. Ela apareceu porque ajudava a errar menos.</p></blockquote>

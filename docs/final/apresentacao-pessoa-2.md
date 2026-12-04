@@ -120,8 +120,8 @@ Um lembra e não aprende. O outro aprende e não lembra."
 Ele pergunta a 41 vizinhos. Esse 41 não foi chute: a busca testou 208 combinações dentro do
 pacote de treino, nunca olhando o teste.
 
-E ele tem o maior número do trabalho inteiro: padronizar as colunas vale cinquenta e três
-milésimos de AUC para o kNN. Nenhum outro modelo ganha tanto."
+E ele é o modelo que mais ganha com uma decisão de preparo: padronizar as colunas vale
+cinquenta e três milésimos de AUC para o kNN, mais do que para qualquer outro dos oito."
 
 ### Slide 3, até 1:40
 
@@ -259,7 +259,8 @@ informações somem dentro da raiz.
 
 Padronizar é pôr todas as colunas na mesma escala, cada uma com média zero e desvio um, para
 que nenhuma mande mais que a outra só por causa da unidade em que foi escrita. Isso vale 0,053
-de AUC para o kNN, o maior ganho por mérito próprio entre os oito modelos.
+de AUC para o kNN, o maior ganho de padronização sozinha entre os oito modelos. Sem projeção
+em componentes principais, a logística ganha 0,048 e os outros seis ficam perto de zero.
 
 ### A MLP por dentro
 
