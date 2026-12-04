@@ -22,7 +22,7 @@ from docx.shared import Inches, Pt, RGBColor
 ORIGEM = None
 DESTINO = None
 
-FONTE = "Arial"
+FONTE = "Times New Roman"
 CORPO = Pt(9)
 MIUDO = Pt(7)
 PRETO = RGBColor(0, 0, 0)

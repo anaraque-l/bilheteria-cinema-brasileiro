@@ -1024,11 +1024,11 @@ dos oito modelos com o pipeline da execução oficial. Escolher bem o pré-proce
 otimismo pela metade, não o elimina.
 
 **6) Custo e escolha.** O custo não decide nada nesta base, mas o cruzamento com o desempenho é
-desconfortável para os três primeiros: a floresta custa treze vezes o que custa a logística e
-empata com ela pelo pós-teste, e o bagging é o mais caro dos oito e também empata. Por acerto
-por segundo a escolha seria a logística, que ainda entrega coeficientes legíveis. Hoje os
-candidatos são o boosting, por liderar a partição que se parece com o uso real, e a logística,
-a 0,013 dele, custando bem menos e sendo a única das duas que se lê.
+desconfortável para os três primeiros: a floresta custa treze vezes o que custa a logística por
+fold e empata com ela pelo pós-teste, e o bagging é o mais caro dos oito e também empata. Por
+acerto por segundo a escolha seria a logística, que ainda entrega coeficientes legíveis. Hoje
+os candidatos são o boosting, por liderar a partição que se parece com o uso real, e a
+logística, a 0,013 dele, custando bem menos e sendo a única das duas que se lê.
 
 **7) Limites desta análise.** Quatro, e reais. O k-fold aleatório é otimista, e todo número
 desta seção vive dentro desse viés: o ranking compara modelos sobre o mesmo protocolo, não
@@ -1063,7 +1063,7 @@ ensembles no topo, logística, MLP e kNN no meio, árvore e Naive Bayes atrás, 
 vencedor: com diferenças de centésimos e um único teste temporal, a escolha entre floresta e
 boosting não é decidida pelos dados. O boosting tem a seu favor o melhor resultado temporal e
 um quinto do custo de busca da floresta; a logística, a sete milésimos da floresta nos dez
-folds, custa 4% dela e é a única que entrega coeficientes legíveis.
+folds, custa 4% da busca dela e é a única que entrega coeficientes legíveis.
 
 **O pré-processamento pesa mais que a escolha do modelo.** Entre a melhor e a pior célula do
 cubo fatorial a AUC varia 0,135 na floresta e 0,260 no Naive Bayes, contra 0,030 entre o
