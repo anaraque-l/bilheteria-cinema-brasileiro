@@ -2,7 +2,7 @@
 
 Grupo 11. CIN0144, Aprendizado de Máquina e Ciência de Dados
 
-1st Ana Laura Barboza Oliveira dos Santos · 2nd Ana Raquel Rodrigues da Silva · 3rd Laura Virgínia do Nascimento Fonsêca
+1ª Ana Laura Barboza Oliveira dos Santos · 2ª Ana Raquel Rodrigues da Silva · 3ª Laura Virgínia do Nascimento Fonsêca
 
 Centro de Informática, UFPE, Recife, Brasil
 

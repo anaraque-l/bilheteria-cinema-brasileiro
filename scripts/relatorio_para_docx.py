@@ -23,11 +23,11 @@ ORIGEM = None
 DESTINO = None
 
 FONTE = "Times New Roman"
-CORPO = Pt(9)
-MIUDO = Pt(7)
+CORPO = Pt(10)
+MIUDO = Pt(8)
 PRETO = RGBColor(0, 0, 0)
 
-LARGURA_COLUNA = Inches(2.40)
+LARGURA_COLUNA = Inches(3.40)
 
 
 def pinta(run, tamanho=CORPO):
@@ -165,13 +165,13 @@ def monta():
                 duas_colunas(nova)
                 primeira_secao_feita = True
             paragrafo(doc, bruto[3:], CORPO, WD_ALIGN_PARAGRAPH.CENTER, None,
-                      7, 3, versalete=True)
+                      9, 5, versalete=True)
             i += 1
             continue
 
         if bruto.startswith("### "):
             paragrafo(doc, bruto[4:], CORPO, WD_ALIGN_PARAGRAPH.LEFT, None,
-                      6, 2, italico=True)
+                      8, 4, italico=True)
             i += 1
             continue
 

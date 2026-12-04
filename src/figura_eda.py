@@ -13,8 +13,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 BASE = RAIZ / "data" / "processed" / "filmes.csv"
 DESTINO = RAIZ / "reports" / "figuras" / "final" / "fig-ar-eda-publico.png"
 
-LARGURA = 2.40
-ALTURA = 1.30
+LARGURA = 3.40
+ALTURA = 1.75
 
 
 def _virgula(fig):
@@ -31,7 +31,7 @@ def monta():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    plt.rcParams.update({"font.size": 5.0, "savefig.dpi": 500,
+    plt.rcParams.update({"font.size": 6.8, "savefig.dpi": 500,
                          "axes.spines.top": False, "axes.spines.right": False,
                          "axes.grid": True, "grid.alpha": .25, "grid.linewidth": .3,
                          "axes.linewidth": .4, "xtick.major.width": .4,
@@ -51,12 +51,12 @@ def monta():
     esq.axvline(mediana, color="#c2521a", linestyle="--", linewidth=.7)
     esq.axvline(fronteira, color="#444444", linestyle=":", linewidth=.7)
     esq.annotate("mediana\n2.806", xy=(mediana, 1), xytext=(mediana - 2.6, 118),
-                 color="#c2521a", fontsize=4.2, linespacing=1.1)
+                 color="#c2521a", fontsize=5.6, linespacing=1.1)
     esq.annotate("fronteira\nP68,7", xy=(fronteira, 1), xytext=(fronteira + 0.25, 118),
-                 color="#444444", fontsize=4.2, linespacing=1.1)
+                 color="#444444", fontsize=5.6, linespacing=1.1)
     esq.set_xlabel("log10 do público")
     esq.set_ylabel("filmes")
-    esq.set_title("distribuição do público", fontsize=5.0, loc="left", pad=2)
+    esq.set_title("distribuição do público", fontsize=6.8, loc="left", pad=2)
 
     ordenado = np.sort(publico)[::-1]
     acumulado = 100 * np.cumsum(ordenado) / ordenado.sum()
@@ -70,10 +70,10 @@ def monta():
                  color="#c2521a")
         dir.annotate(texto, xy=(fracao[i], acumulado[i]),
                      xytext=(fracao[i] + 12, acumulado[i] - 26),
-                     color="#c2521a", fontsize=4.2, linespacing=1.1)
+                     color="#c2521a", fontsize=5.6, linespacing=1.1)
     dir.set_xlabel("% dos filmes, do maior ao menor")
     dir.set_ylabel("% do público")
-    dir.set_title("concentração do público", fontsize=5.0, loc="left", pad=2)
+    dir.set_title("concentração do público", fontsize=6.8, loc="left", pad=2)
 
     _virgula(fig)
     fig.tight_layout(pad=0.25, w_pad=0.9)
