@@ -2,7 +2,8 @@
 
 CIN0144 · Aprendizado de Máquina e Ciência de Dados · CIn/UFPE · Grupo 11
 
-Entrega 1: análise exploratória. Entrega 2: pré-processamento e pipelines (última seção).
+Entrega 1: análise exploratória. Entrega 2: pré-processamento e pipelines. Projeto final: oito
+classificadores comparados em validação cruzada aninhada (última seção).
 
 > Um filme brasileiro vai alcançar público acima do percentil 75 dos filmes brasileiros do
 > ano anterior, prevendo apenas com atributos conhecidos antes da estreia?
@@ -59,8 +60,15 @@ percentil 69. Por isso a Entrega 2 usa o percentil 75 do ano anterior como alvo.
 │   ├── analisar_e2.py         Entrega 2: tabelas e figuras da analise
 │   ├── robustez_e2.py         Entrega 2: as tres checagens de robustez
 │   ├── montar_relatorio_e2.py Entrega 2: junta as secoes no relatorio .md e .docx
-│   └── e2/                    Entrega 2: base, folds, combinacoes e etapas
-├── notebooks/                 notebooks das Entregas 1 e 2, executados
+│   ├── executar_final.py      Projeto final: busca aninhada dos oito modelos
+│   ├── analisar_final.py      Projeto final: tabela, Friedman, Nemenyi e figuras fig-al-
+│   ├── figuras_final.py       Projeto final: curvas ROC e matrizes de confusao medias
+│   ├── robustez_final.py      Projeto final: validacao temporal, cortes P50/P90 e genero
+│   ├── interpretar_final.py   Projeto final: permutacao, arvore e coeficientes da logistica
+│   ├── montar_relatorio_final.py Projeto final: junta as secoes no relatorio
+│   ├── e2/                    Entrega 2: base, folds, combinacoes e etapas
+│   └── final/                 Projeto final: protocolo, ablacao, custo e um modulo por modelo
+├── notebooks/                 notebooks das Entregas 1 e 2 e do projeto final, executados
 ├── docs/
 │   ├── 00-guia-do-projeto.md  por onde comecar
 │   ├── 01-fontes-de-dados.md  fontes usadas e descartadas
@@ -69,6 +77,10 @@ percentil 69. Por isso a Entrega 2 usa o percentil 75 do ano anterior como alvo.
 │   ├── 04-auditoria-do-alvo.md  o que conta como sucesso de bilheteria
 │   ├── relatorio-entrega1.md  relatorio da Entrega 1, versao tecnica
 │   ├── roteiro-apresentacao.md roteiro da apresentacao da Entrega 1
+│   ├── final/
+│   │   ├── entrega/           relatorio final em .docx e .pdf
+│   │   ├── relatorio-final.md relatorio final em markdown
+│   │   └── secoes/            uma secao por arquivo, com a dona de cada uma
 │   └── e2/
 │       ├── Relatorio_Entrega_2_Grupo_11.pdf  relatorio da Entrega 2, versao entregue
 │       ├── relatorio-entrega2.md  rascunho de trabalho, montado a partir das secoes
@@ -253,6 +265,73 @@ Na validação temporal, com treino até 2017 e teste a partir de 2018, o baseli
 A maior limitação apareceu nos documentários: a revocação da melhor combinação foi de apenas **0,118**, contra **0,826 em filmes de ficção**.
 
 **Conclusão:** a normalização foi a decisão mais importante, mas a ordem das etapas e a validação temporal também se mostraram fundamentais. O pré-processamento não apenas melhora métricas: ele muda o que o modelo aprende.
+
+---
+
+## Projeto final: oito classificadores
+
+Os oito modelos pedidos (kNN, árvore de decisão, regressão logística, MLP, floresta aleatória,
+bagging, boosting e naive Bayes) foram comparados no mesmo protocolo: 10 folds externos
+estratificados com semente 42 e, dentro de cada treino, 5 folds internos para escolher os
+hiperparâmetros pela AUC. O fold externo não entra na busca, e todo o pré-processamento é ajustado
+dentro do pipeline. Cada modelo fica num arquivo de `src/final/modelos/`, com a grade e a
+justificativa de cada faixa. Regressão linear não entra: o alvo é binário. A execução oficial
+rodou duas vezes e deu números idênticos, fora os tempos.
+
+### Como rodar
+
+```bash
+python src/executar_final.py              # busca aninhada dos oito modelos, retomavel
+python src/executar_final.py --so arvore  # um modelo so
+python src/analisar_final.py              # tabela media ± desvio, Friedman e Nemenyi
+python src/figuras_final.py               # curvas ROC e matrizes de confusao medias
+python src/robustez_final.py              # temporal, P50/P90 e genero
+python src/interpretar_final.py           # permutacao, arvore e coeficientes
+cd src
+python -m final.ablacao                   # efeito do pre-processamento nos oito modelos
+python -m final.custo                     # tempo de ajuste e de predicao
+cd ..
+python src/montar_relatorio_final.py
+```
+
+Somando os oito modelos, a busca da execução oficial levou cerca de 47 minutos, 72% deles em
+floresta e bagging.
+As saídas ficam em `reports/final/`, e as figuras em `reports/figuras/final/`.
+
+### Resultados
+
+| # | modelo | AUC | F1 | revocação |
+|---|---|---|---|---|
+| 1 | floresta aleatória | **0,883 ± 0,020** | 0,690 | 0,706 |
+| 2 | boosting | 0,883 ± 0,021 | 0,693 | 0,709 |
+| 3 | bagging | 0,881 ± 0,023 | 0,701 | 0,693 |
+| 4 | regressão logística | 0,876 ± 0,020 | 0,685 | 0,702 |
+| 5 | MLP | 0,876 ± 0,020 | 0,679 | 0,660 |
+| 6 | kNN | 0,871 ± 0,030 | 0,652 | 0,624 |
+| 7 | árvore de decisão | 0,864 ± 0,023 | 0,664 | 0,659 |
+| 8 | naive Bayes | 0,853 ± 0,031 | 0,670 | 0,726 |
+
+O teste de Friedman rejeita a igualdade dos oito (p = 7 × 10⁻⁶), mas o Nemenyi não separa os seis
+primeiros entre si: só árvore e naive Bayes ficam de fora do grupo do melhor. A logística, a sete
+milésimos da floresta, custa 4% do tempo de busca dela.
+
+![Curvas ROC médias](reports/figuras/final/fig-lf-roc.png)
+
+**Fora dos 10 folds.** Treinando até 2017 e testando de 2018 em diante, o boosting é o melhor
+(AUC 0,824), seis modelos ficam a até 0,013 dele, e árvore e naive Bayes continuam por último. Os
+10 folds superestimam a AUC em 0,056 a 0,087. Com o alvo em P50 ou P90, os três ensembles seguem
+nas três primeiras posições.
+
+**Pré-processamento.** Entre a melhor e a pior combinação de pré-processamento, a AUC varia de
+0,135 (floresta) a 0,260 (naive Bayes), mais que os 0,030 entre o primeiro e o último modelo. O que
+mais pesa é não aplicar PCA sobre matriz não padronizada.
+
+**O que os modelos usam.** Distribuidora, gênero e histórico da distribuidora estão entre os cinco
+atributos mais importantes nos oito modelos. A principal limitação é o documentário: com 5,6% de
+sucessos, nenhum modelo encontra mais de 10% deles, contra 64% a 84% na ficção.
+
+O relatório está em `docs/final/entrega/` e o notebook executado em
+`notebooks/Projeto_Final_Grupo_11_Cinema.ipynb`.
 
 ---
 
