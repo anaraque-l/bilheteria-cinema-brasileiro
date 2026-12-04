@@ -92,60 +92,90 @@ hr { border: none; border-top: 1px solid var(--linha); margin: 2.4rem 0; }
   main { padding: 2.2rem 16px 4rem; }
   h1 { font-size: 1.6rem; }
 }
+
+:root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+  --fundo: #ffffff; --papel: #ffffff; --texto: #000000; --suave: #000000;
+  --linha: #9a9a9a; --destaque: #000000; --marca: #ffffff; --marca-linha: #9a9a9a;
+  --codigo-fundo: #f2f2f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #ffffff; --papel: #ffffff; --texto: #000000; --suave: #000000;
+    --linha: #9a9a9a; --destaque: #000000; --marca: #ffffff; --marca-linha: #9a9a9a;
+    --codigo-fundo: #f2f2f2;
+  }
+}
+body, h1, h2, h3, figcaption, table, th, td, .nota {
+  font-family: Arial, Helvetica, sans-serif;
+}
+body { font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000000; }
+code, pre { font-family: "Courier New", monospace; }
 </style>
 </head>
 <body>
 <main>
 <h1>Apresentação da Pessoa 2: kNN e MLP</h1>
-<p>Ana Raquel, Grupo 11, CIN0144. Apresentação de dez minutos para três pessoas, então o bloco desta parte tem cerca de <strong>3 minutos e 20 segundos</strong>. Este arquivo tem três coisas: os slides a montar, a fala pronta e a explicação de por que a fala é assim.</p>
-<p>Os slides abaixo são uma seção nova da apresentação, para colar depois da parte da Pessoa 1. Nada do que já existe no Canva precisa ser mexido.</p>
-<h2>Parte 1. Os quatro slides</h2>
-<p>Quatro slides, cerca de cinquenta segundos cada. Títulos curtos, um número grande por slide, e nenhum parágrafo. O que está em "tela" é o que aparece projetado; o resto é fala.</p>
-<h3>Slide 1. kNN e MLP, dois jeitos opostos de decidir</h3>
+<p>Ana Raquel, Grupo 11, CIN0144. Apresentação de dez minutos para três pessoas, então o bloco desta parte tem cerca de <strong>3 minutos e 20 segundos</strong>. Este arquivo tem três coisas: os slides como estão montados, a fala pronta e a explicação de por que a fala é assim.</p>
+<p>A parte dela são <strong>seis slides</strong>, nas páginas 9 a 14 do Canva. Nenhum slide das outras duas pessoas foi mexido.</p>
+<h2>Parte 1. Os seis slides</h2>
+<p>Seis slides, pouco mais de trinta segundos cada. Títulos curtos, um número grande nos dois slides de resultado, e nenhum parágrafo. O que está em "tela" é o que aparece projetado; o resto é fala.</p>
+<h3>Slide 1, página 9. Abertura</h3>
 <p><strong>Tela:</strong></p>
-<ul><li>Título: <code>kNN e MLP</code></li><li>Subtítulo: <code>dois jeitos opostos de decidir o mesmo filme</code></li><li>Duas colunas, uma linha cada:</li><li><code>kNN: não aprende, lembra</code></li><li><code>MLP: não lembra, aprende</code></li><li>Rodapé pequeno: <code>Pessoa 2</code></li></ul>
+<ul><li>Título: <code>kNN e MLP</code></li><li><code>Dois jeitos opostos de decidir o mesmo filme</code></li><li><code>kNN: não aprende, lembra</code></li><li><code>MLP: não lembra, aprende</code></li></ul>
 <p><strong>Figura:</strong> nenhuma. Este slide é a abertura e precisa respirar.</p>
-<h3>Slide 2. O kNN pergunta aos vizinhos</h3>
+<h3>Slide 2, página 10. O kNN pergunta aos vizinhos</h3>
 <p><strong>Tela:</strong></p>
-<ul><li>Título: <code>kNN: a opinião dos 41 vizinhos</code></li><li>Número grande e centralizado: <code>+0,053</code></li><li>Legenda do número: <code>o que padronizar as colunas vale de AUC só para o kNN</code></li><li>Três marcadores curtos:</li><li><code>k = 41, distância euclidiana, peso uniforme</code></li><li><code>escolhido entre 208 combinações, dentro do treino</code></li><li><code>maior ganho com padronização entre os oito modelos</code></li></ul>
-<p><strong>Figura sugerida:</strong> <code>reports/figuras/final/fig-al-sensibilidade.png</code>, apontando com uma seta para a barra azul do kNN, que é uma das duas únicas visíveis do lado do ganho.</p>
-<h3>Slide 3. A MLP inventa a combinação, e surpreende</h3>
+<ul><li>Título: <code>kNN: a opinião dos 41 vizinhos</code></li><li>Número grande: <code>+0,053</code></li><li><code>Padronizar as colunas vale de AUC só para o kNN</code></li><li><code>k = 41, distância euclidiana, peso uniforme</code></li><li><code>Escolhido entre 208 combinações, dentro do treino</code></li><li><code>Maior ganho com padronização entre os oito modelos</code></li></ul>
+<p><strong>Figura:</strong> <code>reports/figuras/final/fig-al-sensibilidade.png</code>, já colocada.</p>
+<h3>Slide 3, página 11. A régua</h3>
 <p><strong>Tela:</strong></p>
-<ul><li>Título: <code>MLP: a rede que se salva sozinha</code></li><li>Número grande e centralizado: <code>+0,0020</code></li><li>Legenda do número: <code>o que padronizar vale para a MLP. Era para doer como no kNN.</code></li><li>Três marcadores curtos:</li><li><code>uma camada de 16 unidades, regularização 10</code></li><li><code>25 configurações sorteadas de 1.120</code></li><li><code>a busca interna compensou a escala ruim trocando a regularização</code></li></ul>
-<p><strong>Figura sugerida:</strong> nenhuma. O contraste entre o 0,053 do slide anterior e o 0,0020 deste é a imagem.</p>
-<h3>Slide 4. Onde os dois terminaram</h3>
+<ul><li>Título: <code>Parecido quer dizer perto</code></li><li><code>E perto depende da régua</code></li><li><code>O kNN decide por distância, então a escala é a vida dele</code></li><li><code>O ano vai de 1995 a 2024</code></li><li><code>Um indicador vai de 0 a 1</code></li><li><code>Sem padronizar, as outras dezessete informações somem</code></li></ul>
+<p><strong>Figura:</strong> nenhuma. O slide é a explicação do número do slide anterior.</p>
+<h3>Slide 4, página 12. A MLP surpreende</h3>
 <p><strong>Tela:</strong></p>
-<ul><li>Título: <code>Os dois caem dentro do empate</code></li><li>Uma tabelinha de três linhas:</li></ul>
-<div class="tabela"><table><thead><tr><th>modelo</th><th>AUC</th><th>posição</th></tr></thead><tbody><tr><td>MLP</td><td>0,8760</td><td>5ª</td></tr><tr><td>kNN</td><td>0,8714</td><td>6ª</td></tr><tr><td>floresta, 1ª colocada</td><td>0,8833</td><td>1ª</td></tr></tbody></table></div>
-<ul><li>Frase final em destaque: <code>os seis primeiros não se separam pelo teste de Nemenyi</code></li></ul>
-<p><strong>Figura sugerida:</strong> <code>reports/figuras/final/fig-al-modelos.png</code>, que mostra a dispersão por fold e deixa óbvio que as linhas se cruzam.</p>
+<ul><li>Título: <code>MLP: a rede que se salva sozinha</code></li><li>Número grande: <code>+0,0020</code></li><li><code>Padronizar também vale para a MLP: era para doer como no kNN</code></li><li><code>Uma camada de 16 unidades, regularização 10</code></li><li><code>25 configurações sorteadas de 1.120</code></li><li><code>A busca interna compensou a escala ruim trocando a regularização</code></li></ul>
+<p><strong>Figura:</strong> nenhuma. O contraste entre o 0,053 do slide 2 e o 0,0020 deste é a imagem.</p>
+<h3>Slide 5, página 13. Por que a MLP não doeu</h3>
+<p><strong>Tela:</strong></p>
+<ul><li>Título: <code>Por que a MLP não doeu</code></li><li><code>Socorrida pelo protocolo</code></li><li><code>A regularização era reajustada dentro de cada combinação testada</code></li><li><code>Em escala ruim, a busca interna escolheu outra regularização</code></li><li><code>Os quatro modelos de árvore dão zero até a quarta casa, como a teoria manda</code></li><li><code>A MLP não é imune à escala, e isso está como limitação no relatório</code></li></ul>
+<p><strong>Figura:</strong> nenhuma.</p>
+<h3>Slide 6, página 14. Onde os dois terminaram</h3>
+<p><strong>Tela:</strong></p>
+<ul><li>Título: <code>Os dois caem dentro do empate</code></li><li><code>MLP: AUC 0,8760, 5ª posição</code></li><li><code>kNN: AUC 0,8714, 6ª posição</code></li><li><code>Floresta, 1ª colocada: AUC 0,8833</code></li><li><code>Os seis primeiros não se separam pelo teste de Nemenyi</code></li></ul>
+<p><strong>Figura:</strong> <code>reports/figuras/final/fig-al-modelos.png</code>, já colocada. Falta ainda a figura do Nemenyi, para a qual há um retângulo vazio reservado na metade inferior direita.</p>
 <h2>Parte 2. A fala</h2>
-<p>Cerca de 430 palavras, que em ritmo de apresentação dá os 3 minutos e 20. As marcações de tempo são para ensaiar, não para ler.</p>
-<h3>Slide 1, até 0:35</h3>
-<p>"Eu fiquei com dois modelos que resolvem o mesmo problema de maneiras opostas, e é por isso que eles são interessantes juntos.</p>
-<p>O kNN não aprende nada. Ele guarda a base inteira e, quando chega um filme novo, procura os filmes mais parecidos e olha quantos deles deram certo. É perguntar aos vizinhos.</p>
+<p>Cerca de 465 palavras, que em ritmo de apresentação dá os 3 minutos e 20. As marcações de tempo são para ensaiar, não para ler.</p>
+<h3>Slide 1, até 0:30</h3>
+<p>"Eu fiquei com dois modelos que resolvem o mesmo problema de maneiras opostas.</p>
+<p>O kNN não aprende nada. Ele guarda a base inteira e, quando chega um filme novo, procura os mais parecidos e olha quantos deram certo. É perguntar aos vizinhos.</p>
 <p>A MLP é o contrário. Ela não guarda filme nenhum. Ela ajusta pesos até achar uma regra, e depois joga os dados fora. É a única dos nossos oito modelos que pode inventar uma combinação que ninguém programou."</p>
-<h3>Slide 2, até 1:30</h3>
-<p>"Começando pelo kNN. O número de vizinhos foi 41, com distância euclidiana e peso uniforme, e isso não foi escolhido no chute: a busca testou 208 combinações, sempre dentro do pacote de treino, nunca olhando o teste.</p>
-<p>E aqui está o ponto do kNN, que vale para o trabalho inteiro.</p>
+<h3>Slide 2, até 1:05</h3>
+<p>"Começando pelo kNN. O número de vizinhos foi 41, com distância euclidiana e peso uniforme, e isso não foi chute: a busca testou 208 combinações, sempre dentro do pacote de treino, nunca olhando o teste.</p>
+<p>E padronizar as colunas vale cinquenta e três milésimos de AUC para ele. É o maior ganho com padronização entre os oito modelos do trabalho."</p>
+<h3>Slide 3, até 1:40</h3>
+<p>"Por que esse número é tão grande.</p>
 <p>Para o kNN, parecido quer dizer perto. E perto depende da régua. Se uma coluna é o ano, que vai de 1995 a 2024, e outra é um indicador de zero ou um, a distância entre dois filmes passa a ser decidida quase só pelo ano. As outras dezessete informações somem.</p>
-<p>Por isso padronizar as colunas vale cinquenta e três milésimos de AUC para o kNN. É o maior ganho com padronização entre os oito modelos do trabalho. Ele mede distância, então a escala é a vida dele."</p>
-<h3>Slide 3, até 2:30</h3>
+<p>Ele mede distância, então a escala é a vida dele."</p>
+<h3>Slide 4, até 2:15</h3>
 <p>"Agora a MLP, e aqui eu tenho um resultado que contraria o que a gente esperava.</p>
 <p>A configuração que venceu é pequena: uma camada de 16 unidades, regularização 10. Com dois mil trezentos e trinta e um filmes de treino em cada pacote, rede grande só decora.</p>
-<p>A teoria diz que rede neural sofre com escala, igual ao kNN. A nossa medição diz que padronizar valeu dois milésimos para a MLP. Praticamente nada. Ela ficou junto dos modelos que são indiferentes a escala.</p>
-<p>A explicação é que a regularização da MLP era reajustada dentro de cada combinação testada. Quando os dados chegavam em escala ruim, a busca interna compensava escolhendo outra regularização. Ou seja, a rede não é imune à escala. Ela foi socorrida pelo protocolo. Isso está escrito como limitação no relatório."</p>
-<h3>Slide 4, até 3:20</h3>
+<p>A teoria diz que rede neural sofre com escala, igual ao kNN. A nossa medição diz que padronizar valeu dois milésimos. Praticamente nada."</p>
+<h3>Slide 5, até 2:50</h3>
+<p>"A explicação é que a regularização da MLP era reajustada dentro de cada combinação testada. Quando os dados chegavam em escala ruim, a busca interna compensava escolhendo outra regularização.</p>
+<p>Dá para confiar nessa leitura: os quatro modelos baseados em árvore dão exatamente zero até a quarta casa, que é o que a teoria manda sair.</p>
+<p>Ou seja, a rede não é imune à escala. Ela foi socorrida pelo protocolo. Isso está escrito como limitação no relatório."</p>
+<h3>Slide 6, até 3:20</h3>
 <p>"E onde os dois terminaram.</p>
 <p>A MLP ficou em quinto, com AUC de 0,8760, e o kNN em sexto, com 0,8714. A primeira colocada, a floresta, tem 0,8833.</p>
 <p>Só que o pós-teste de Nemenyi não separa os seis primeiros colocados, e os meus dois estão nesses seis. A distância deles para o topo é menor que a variação que o próprio resultado tem só por trocar a partição.</p>
-<p>Então a conclusão que eu trago não é que os meus modelos perderam. É que, nesta base, a escolha entre eles e os conjuntos de árvores não é decidida pelos dados. Quem decide é o pré-processamento, e isso é o que a Pessoa 3 mostra a seguir."</p>
+<p>Então a conclusão não é que os meus modelos perderam. É que, nesta base, a escolha entre eles e os conjuntos de árvores não é decidida pelos dados. Quem decide é o pré-processamento, e isso é o que a Pessoa 3 mostra a seguir."</p>
 <h2>Parte 3. Por que a fala é assim</h2>
 <p>A explicação de cada decisão, para ela poder improvisar se o tempo apertar ou se a professora cortar.</p>
 <p><strong>A abertura usa oposição, não definição.</strong> "Um não aprende e lembra, o outro aprende e não lembra" prende em dez segundos e já organiza o resto da fala. Começar por "kNN é um algoritmo baseado em instância" faz a plateia desligar antes do primeiro número.</p>
-<p><strong>Cada slide tem um número só.</strong> Três minutos não comportam tabela. O ouvinte leva embora um número por slide, e os escolhidos são os que ninguém mais do grupo vai falar: 0,053 e 0,0020.</p>
-<p><strong>A régua do kNN é a parte que mais rende.</strong> A frase "parecido quer dizer perto, e perto depende da régua" explica em uma linha por que a padronização é o fator dominante do trabalho inteiro. É a ponte da parte dela para a conclusão geral do grupo, e é por isso que ela vem antes do resultado numérico.</p>
-<p><strong>O resultado da MLP é apresentado como surpresa, não como erro.</strong> Dizer "contraria o que a gente esperava" e depois dar a explicação mostra que o grupo entendeu o próprio resultado. Esconder isso seria pior: é exatamente o tipo de número que uma banca pergunta.</p>
+<p><strong>O número vem antes da explicação, nos dois pares.</strong> Os slides 2 e 3 são o kNN, e os slides 4 e 5 são a MLP, sempre no mesmo desenho: primeiro o número medido, depois o porquê. Quem só olhar a tela leva os dois números; quem acompanhar a fala leva a razão de cada um.</p>
+<p><strong>A régua do kNN é a parte que mais rende, e por isso ganhou slide próprio.</strong> A frase "parecido quer dizer perto, e perto depende da régua" explica em uma linha por que a padronização é o fator dominante do trabalho inteiro. É a ponte da parte dela para a conclusão geral do grupo.</p>
+<p><strong>O resultado da MLP é apresentado como surpresa, não como erro.</strong> Dizer "contraria o que a gente esperava" e depois dar a explicação mostra que o grupo entendeu o próprio resultado. Esconder isso seria pior: é exatamente o tipo de número que uma banca pergunta. O slide 5 existe para que a explicação fique projetada, e não só falada.</p>
 <p><strong>O fecho entrega a bola para a pessoa seguinte.</strong> Terminar em "quem decide é o pré-processamento, e isso é o que a Pessoa 3 mostra a seguir" costura a apresentação e evita o silêncio constrangido de troca de orador.</p>
 <p><strong>Os números falados por extenso.</strong> "Cinquenta e três milésimos" é mais fácil de ouvir que "zero vírgula zero cinquenta e três". O número exato fica na tela.</p>
 <h3>Três perguntas prováveis, e a resposta de cada uma</h3>
